@@ -1,0 +1,55 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx hardhat build
+      - run: npx tsc --noEmit
+      - name: Solidity unit, fuzz and invariant tests, then the viem end-to-end test
+        run: npx hardhat test
+      - name: The 120-day simulation runs to the end
+        run: npx hardhat run scripts/simulate.ts
+        env: { OUT: /tmp/data.json }
+
+  # Static analysis of the contracts; fails on any high-severity finding.
+  slither:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install slither-analyzer solc-select && solc-select install 0.8.30 && solc-select use 0.8.30
+      - name: Slither
+        run: |
+          for f in contracts/LendingPool.sol contracts/oracle/OracleRouter.sol; do
+            slither "$f" --solc-remaps "@openzeppelin/=node_modules/@openzeppelin/" --exclude-dependencies --filter-paths "node_modules|mocks" --fail-high
+          done
+
+  solana:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: solana } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: solana }
+      - name: Solana toolchain
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/stable/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - name: Build the program for the chain (SBF)
+        run: cargo build-sbf
+      - name: Unit tests, and the program on LiteSVM
+        run: cargo test

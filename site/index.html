@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vaultline: a lending pool, 120 days on a local chain</title>
+  <meta name="description" content="An over-collateralised lending pool with a hardened price oracle, run for 120 made-up days on a local EVM: interest, a stalled feed, feeds that disagree, a crash and liquidations.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Vaultline</h1>
+      <p>An over-collateralised lending pool and a price oracle that refuses to guess, run for 120 days on a local chain.</p>
+    </div>
+    <a class="repo" href="https://github.com/csjony/vaultline">Code on GitHub</a>
+  </header>
+  <p class="note">Every number below comes from real transactions against the contracts in this repository, executed on Hardhat's in-process EVM in CI. The people, tokens and the ether price path are made up; no real chain or money is involved.</p>
+  <main>
+    <section class="stats" id="stats"></section>
+    <section class="card">
+      <h2>Ether price and where the oracle got it</h2>
+      <div id="price" class="chart"></div>
+      <p class="legend"><span class="sw primary"></span>primary feed <span class="sw backup"></span>backup feed <span class="sw refused"></span>no price: the feeds disagree</p>
+    </section>
+    <div class="cols">
+      <section class="card">
+        <h2>Borrowers' health</h2>
+        <div id="health" class="chart"></div>
+        <p class="muted">Collateral value times the 80% liquidation threshold, over debt. Below 1.0 the keeper bot liquidates half the debt and takes collateral worth 5% more.</p>
+      </section>
+      <section class="card">
+        <h2>Utilisation and interest</h2>
+        <div id="rates" class="chart"></div>
+        <p class="muted">The borrow rate climbs gently to 4.5% at 80% utilisation, then steeply, so lenders can always get their money out.</p>
+      </section>
+    </div>
+    <section class="card">
+      <h2>What happened</h2>
+      <ol id="events" class="events"></ol>
+    </section>
+    <div class="cols">
+      <section class="card">
+        <h2>Gas per call</h2>
+        <table id="gas"><thead><tr><th>Function</th><th>Calls</th><th>Average</th><th>Most</th></tr></thead><tbody></tbody></table>
+      </section>
+      <section class="card">
+        <h2>The safeguards this run exercised</h2>
+        <ul class="safe">
+          <li><b>Stale price:</b> on day 30 the primary feed stops; the router switches to the backup and lending carries on.</li>
+          <li><b>Disputed price:</b> on day 44 the feeds disagree by 5% against a 2% tolerance; borrowing stops rather than pick one, and repaying still works.</li>
+          <li><b>Liquidations:</b> a 30% fall puts two borrowers under water; the keeper takes them back above 1.0 a half at a time.</li>
+          <li><b>Interest:</b> lenders' share price rises as borrowers pay, and the rate jumps past the kink.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Vaultline is a portfolio project, built with AI-assisted engineering. Not audited; not for real funds.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+[package]
+name = "timelock-vault"
+version = "0.1.0"
+edition = "2021"
+description = "A Solana program that holds SOL in a program-derived account until a date its owner chose"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+solana-program = "3"
+borsh = { version = "1", features = ["derive"] }
+solana-system-interface = { version = "2", features = ["bincode"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic"))'] }
+
+[dev-dependencies]
+litesvm = "0.18"
+solana-keypair = "3"
+solana-signer = "3"
+solana-transaction = "4"
+solana-clock = "3"
+solana-instruction = "3"

@@ -1,0 +1,26 @@
+{
+  "name": "vaultline",
+  "version": "1.0.0",
+  "description": "Vaultline: an over-collateralised lending pool with a hardened price oracle (Solidity), and a time-locked vault on Solana",
+  "scripts": {
+    "build": "hardhat build",
+    "test": "hardhat test",
+    "test:solidity": "hardhat test solidity",
+    "test:node": "hardhat test nodejs",
+    "simulate": "hardhat run scripts/simulate.ts"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@types/node": "^26.6.12",
+    "hardhat": "^3.25.0",
+    "solc": "^0.8.30",
+    "typescript": "^7.1.2",
+    "viem": "^2.58.15"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  },
+  "private": true,
+  "type": "module"
+}

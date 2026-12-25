@@ -1,0 +1,8 @@
+node_modules/
+artifacts/
+cache/
+types/
+coverage/
+solana/target/
+shots/
+site/data.json
