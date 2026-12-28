@@ -20,7 +20,7 @@
 
 </div>
 
-> Portfolio project, built with AI-assisted engineering. I designed it, reviewed every line and can walk through any part of it. Not audited and never deployed with real funds: it runs on local chains only, and every token, price and person in the simulation is made up.
+> Portfolio project, built with AI-assisted engineering.. Not audited and never deployed with real funds: it runs on local chains only, and every token, price and person in the simulation is made up.
 
 ![Vaultline simulation: the ether price with the oracle's source, borrowers' health factors through a crash, utilisation and rates, and the events of the run](docs/walkthrough.gif)
 
