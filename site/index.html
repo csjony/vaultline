@@ -21,7 +21,7 @@
     <section class="card">
       <h2>Ether price and where the oracle got it</h2>
       <div id="price" class="chart"></div>
-      <p class="legend"><span class="sw primary"></span>primary feed <span class="sw backup"></span>backup feed <span class="sw refused"></span>no price: the feeds disagree</p>
+      <p class="legend"><span><i class="sw primary"></i>primary feed</span><span><i class="sw backup"></i>backup feed</span><span><i class="sw refused"></i>no price: the feeds disagree</span></p>
     </section>
     <div class="cols">
       <section class="card">
@@ -52,6 +52,27 @@
           <li><b>Liquidations:</b> a 30% fall puts two borrowers under water; the keeper takes them back above 1.0 a half at a time.</li>
           <li><b>Interest:</b> lenders' share price rises as borrowers pay, and the rate jumps past the kink.</li>
         </ul>
+      </section>
+    </div>
+    <div class="cols">
+      <section class="card">
+        <h2>How it's tested</h2>
+        <ul class="tested">
+          <li><b>Oracle:</b> stale and bad rounds, timestamps from the future, a reverting feed, the backup feed's deviation check (fuzzed at the boundary), and the L2 sequencer check with its grace period.</li>
+          <li><b>Pool:</b> the full lend, borrow, repay cycle, interest over a year, liquidation, bad debt and the share inflation attack, with fuzzing of the borrow limit and of repayment.</li>
+          <li><b>Invariants:</b> 128 random sequences of 50 calls, then a check that debts, collateral and shares still add up.</li>
+          <li><b>CI:</b> every push runs these tests, an end-to-end run through viem, and Slither, which fails the build on any high-severity finding.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Also in the repository: a Solana program</h2>
+        <p style="margin:0 0 8px">A vault that holds SOL until a date its owner picks, written in Rust without a framework, so every check Solana leaves to the program is visible:</p>
+        <ul class="tested">
+          <li>The vault lives at a program-derived address and is created by a CPI to the system program, signed with its seeds.</li>
+          <li>It checks the signer, that it owns the vault account, that the address re-derives from the stored bump, and that the time comes from the real clock.</li>
+          <li>Tests run on hand-built accounts with a fake clock, then on LiteSVM against the program built for the chain.</li>
+        </ul>
+        <p class="muted"><a href="https://github.com/csjony/vaultline/tree/main/solana">solana/ on GitHub</a></p>
       </section>
     </div>
   </main>

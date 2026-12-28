@@ -3,34 +3,51 @@ const NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent?.appendChild(e); return e; };
 const fmt = (n, d = 0) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 
-function chart(host, { days, series, yMin, yMax, yFmt, bands, refLine, height = 240 }) {
-  const W = 860, H = height, L = 52, R = 16, T = 12, B = 26;
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+// Charts are drawn at the width they're shown at, so labels stay readable on a phone, and redrawn on resize.
+const drawn = [];
+function chart(host, opts) {
+  drawn.push([host, opts]);
+  draw(host, opts);
+}
+function draw(host, { days, series, yMin, yMax, yFmt, bands, refLine, height = 240 }) {
+  host.textContent = "";
+  const W = Math.max(300, Math.round(host.clientWidth || 860)), narrow = W < 560;
+  const H = narrow ? Math.round(height * 0.85) : height, L = 46, R = 12, T = 12, B = 26;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img" });
   const x = (d) => L + (d / days) * (W - L - R);
   const y = (v) => T + (1 - (v - yMin) / (yMax - yMin)) * (H - T - B);
   for (const b of bands ?? []) el("rect", { x: x(b.from), y: T, width: Math.max(1, x(b.to) - x(b.from)), height: H - T - B, fill: b.color }, svg);
   for (let i = 0; i <= 4; i++) {
     const v = yMin + (i / 4) * (yMax - yMin);
     el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#eef2f7" }, svg);
-    el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = yFmt(v);
+    el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = yFmt(v);
   }
-  for (let d = 0; d <= days; d += 20) el("text", { x: x(d), y: H - 8, "text-anchor": "middle" }, svg).textContent = `day ${d}`;
+  const step = narrow ? 40 : 20;
+  for (let d = 0; d <= days; d += step) {
+    el("text", { x: x(d), y: H - 8, "text-anchor": d === 0 ? "start" : d + step > days ? "end" : "middle" }, svg).textContent = `day ${d}`;
+  }
   if (refLine) {
     el("line", { x1: L, x2: W - R, y1: y(refLine.v), y2: y(refLine.v), stroke: "#dc2626", "stroke-dasharray": "4 4" }, svg);
-    el("text", { x: W - R, y: y(refLine.v) - 5, "text-anchor": "end", class: "lbl" }, svg).textContent = refLine.label;
+    el("text", { x: W - R, y: y(refLine.v) - 5, "text-anchor": "end", class: "lbl ref" }, svg).textContent = refLine.label;
   }
   for (const s of series) {
     const pts = s.points.filter((p) => p[1] !== null && p[1] !== undefined && Number.isFinite(p[1]));
     if (!pts.length) continue;
     el("path", { d: pts.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(Math.min(yMax, Math.max(yMin, p[1]))).toFixed(1)}`).join(""), fill: "none", stroke: s.color, "stroke-width": s.width ?? 2 }, svg);
-    const last = pts[pts.length - 1];
-    el("text", { x: Math.min(W - R - 4, x(last[0]) + 4), y: y(Math.min(yMax, Math.max(yMin, last[1]))) - 6, class: "lbl", "text-anchor": "end", fill: s.color }, svg).textContent = s.name;
   }
   for (const m of series.flatMap((s) => s.marks ?? [])) {
     el("circle", { cx: x(m.day), cy: y(m.v), r: 5, fill: m.color, stroke: "#fff", "stroke-width": 2 }, svg).appendChild(el("title")).textContent = m.title;
   }
   host.appendChild(svg);
+  if (series.length > 1 || series[0]?.legend) {
+    const lg = document.createElement("p");
+    lg.className = "legend";
+    lg.innerHTML = series.map((s) => `<span><i class="line" style="background:${s.color}"></i>${s.name}</span>`).join("");
+    host.appendChild(lg);
+  }
 }
+let resizeTimer;
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawn.forEach(([h, o]) => draw(h, o)), 150); });
 
 fetch("data.json").then((r) => r.json()).then((d) => {
   const days = d.days.length - 1;
