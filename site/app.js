@@ -82,7 +82,7 @@ function render() {
   $("#kpis").innerHTML = [
     ["Lent", `${money(x.totalAssets)}`, "tUSD"],
     ["Borrowed", `${money(x.totalDebt)}`, "tUSD"],
-    ["Utilisation", pct(x.utilisation), x.utilisation > d.params.kink ? "past the kink" : `kink at ${pct(d.params.kink, 0)}`],
+    ["Utilisation", pct(x.utilisation), x.utilisation > d.params.kink ? `over ${pct(d.params.kink, 0)}: rates climb fast` : `rates climb fast over ${pct(d.params.kink, 0)}`],
     ["Supply rate", pct(x.supplyRate, 2), "a year"],
     ["Borrow rate", pct(x.borrowRate, 2), "a year"],
     ["Share price", (x.sharePrice).toFixed(4), `+${pct(x.sharePrice / first.sharePrice - 1, 2)} since day 0`],
@@ -108,17 +108,25 @@ function render() {
     const [label, ic] = e.reverted ? ["Refused", "ban"] : KIND[e.kind] || [e.kind, "activity"];
     return `<li class="${e.reverted ? "refused" : e.kind}">${icon(ic)}<span><b>${esc(e.who || "")}</b> ${esc(e.text)}${e.reverted ? `<small>reverted: <code>${esc(e.reverted)}</code></small>` : e.gas ? `<small>${label} · gas ${fmt(Number(e.gas))}</small>` : ""}</span></li>`;
   }).join("") : `<li class="quiet">${icon("percent")}<span>No transactions. Interest accrued: the borrow rate was ${pct(x.borrowRate, 2)} a year.</span></li>`;
-  $("#today").insertAdjacentHTML("beforeend", `<li class="jumps"><span>Go to</span>${jumpDays().map(([t, n]) => `<button data-day="${t}" class="${t === day ? "on" : ""}">${n}</button>`).join("")}</li>`);
+  // The story so far: the chapters of the run, the one we're in marked, each one a click away.
+  const ch = chapters(), at = ch.filter((c) => c.day <= day).length - 1;
+  $("#story").innerHTML = ch.map((c, i) => `<li class="${i === at ? "on" : i < at ? "past" : ""}"><button data-day="${c.day}" aria-current="${i === at ? "step" : "false"}"><span class="sd">Day ${c.day}</span><b>${esc(c.title)}</b><span class="sx">${esc(c.text)}</span></button></li>`).join("");
 
   txTable();
   redraw();
 }
 
-function jumpDays() {
-  const out = [[20, "the kink"], [30, "feed stops"], [44, "feeds disagree"]];
+function chapters() {
+  const last = d.days.length - 1, gain = d.days[last].sharePrice / d.days[0].sharePrice - 1;
+  const out = [
+    { day: 0, title: "Lending opens", text: "Lenders put in tUSD; borrowers lock tETH as collateral and borrow against it." },
+    { day: 20, title: "Rates jump", text: `Borrowing passes ${pct(d.params.kink, 0)} of the pool, so the borrow rate climbs steeply to make sure lenders can still withdraw.` },
+    { day: 30, title: "A price feed stops", text: "The main ether price feed goes quiet; the pool switches to the backup feed and carries on." },
+    { day: 44, title: "The feeds disagree", text: `The two feeds differ by more than ${pct(d.params.maxDeviation, 0)}, so the pool pauses new borrowing rather than guess. Repaying still works.` },
+  ];
   const liq = d.events.find((e) => e.kind === "liquidate" && !e.reverted);
-  if (liq) out.push([liq.day, "first liquidation"]);
-  out.push([d.days.length - 1, "the end"]);
+  if (liq) out.push({ day: liq.day, title: "Ether crashes", text: "A loan's health falls below 1.0; a keeper bot repays half of it and takes collateral worth 5% more." });
+  out.push({ day: last, title: "Day " + last, text: `Lenders' shares are worth ${pct(gain, 2)} more than on day 0, from the interest borrowers paid.` });
   return out;
 }
 
@@ -166,7 +174,7 @@ fetch("data.json").then((r) => { if (!r.ok) throw new Error(`data.json: ${r.stat
 
   const bands = d.days.map((x) => ({ from: Math.max(0, x.day - 0.5), to: Math.min(days, x.day + 0.5), cls: x.source }));
   chart($("#price"), {
-    bands, yMin: 1800, yMax: 3400, yFmt: (v) => `$${fmt(v)}`,
+    bands, yMin: 1800, yMax: 3400, height: 340, yFmt: (v) => `$${fmt(v)}`,
     series: [{ name: "ETH / USD", color: "#a99cff", width: 2.4, points: d.days.map((x) => [x.day, x.ethPrice]) }],
     marks: liq.map((e) => ({ day: e.day, v: d.days[e.day].ethPrice })),
     label: () => `Ether price over ${days} days; on day ${day} it was $${fmt(d.days[day].ethPrice)} from the ${SOURCE[d.days[day].source] || d.days[day].source}.`,
@@ -178,7 +186,7 @@ fetch("data.json").then((r) => { if (!r.ok) throw new Error(`data.json: ${r.stat
     label: () => `Health factors over time; on day ${day}: ${names.map((n) => `${n} ${Number.isFinite(d.days[day].healthFactors[n]) ? d.days[day].healthFactors[n].toFixed(2) : "no debt"}`).join(", ")}.`,
   });
   chart($("#rates"), {
-    height: 190, yMin: 0, yMax: 1, yFmt: (v) => `${Math.round(v * 100)}%`, refLine: { v: d.params.kink, label: "kink at 80%" },
+    height: 190, yMin: 0, yMax: 1, yFmt: (v) => `${Math.round(v * 100)}%`, refLine: { v: d.params.kink, label: "rates climb fast above 80%" },
     series: [
       { name: "Utilisation", color: "#94a3b8", points: d.days.map((x) => [x.day, x.utilisation]) },
       { name: "Borrow rate", color: "#fb923c", points: d.days.map((x) => [x.day, x.borrowRate]) },

@@ -93,9 +93,9 @@
   </div>
   <div class="kpis" id="kpis" aria-live="polite"></div>
 </header>
-<aside class="note" aria-label="About this demo"><svg class="i sm"><use href="#i-info"/></svg><span>A made-up market. Every figure is read from real transactions against this repository's contracts on Hardhat's in-process EVM, run in CI. No real chain or money.</span></aside>
 <main id="main">
-  <h1 class="vh">Vaultline: a lending pool replayed over 120 days</h1>
+  <h1 class="lead">A lending pool, replayed day by day: people lend tUSD, others borrow it against ether (tETH), and when ether crashes a keeper bot closes the loans that are no longer safe.</h1>
+  <aside class="note" aria-label="About this demo"><svg class="i sm"><use href="#i-info"/></svg><span>A made-up market. Every figure is read from real transactions against this repository's contracts on Hardhat's in-process EVM, run in CI. No real chain or money.</span></aside>
   <section class="replay" aria-label="Replay the 120 days">
     <button class="play" id="play" aria-label="Play the 120 days"><svg class="i"><use href="#i-play"/></svg></button>
     <div class="scrub">
@@ -114,6 +114,8 @@
     <section class="card" aria-labelledby="h-day">
       <div class="card-head"><h2 id="h-day">On this day</h2></div>
       <ol class="today" id="today"></ol>
+      <h3 class="story-h">The story of the run</h3>
+      <ol class="story" id="story"></ol>
     </section>
     <section class="card wide" aria-labelledby="h-pos">
       <div class="card-head"><h2 id="h-pos">Borrowers' positions</h2><span class="muted small">Health = collateral value × 80% ÷ debt. Below 1.0 the keeper liquidates half the debt for collateral worth 5% more.</span></div>

@@ -153,7 +153,7 @@ for (day = 1; day <= 120; day++) {
   }
   if (day === 20) {
     await send("borrow", borrowers[3]!, () => pool.write.borrow([usdAmt(150_000)], { account: borrowers[3]!.account }), "borrows another 150,000 tUSD", "borrow");
-    note = "Utilisation passes the 80% kink, and the rate jumps";
+    note = "Borrowing passes 80% of the pool, and the borrow rate jumps";
   }
   if (day === 50) {
     await usd.write.mint([lenders[2]!.account.address, usdAmt(200_000)]);
