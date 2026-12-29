@@ -92,7 +92,9 @@ function render() {
   const names = Object.keys(first.healthFactors);
   $("#pos tbody").innerHTML = names.map((n, i) => {
     const hf = x.healthFactors[n];
-    const low = Math.min(...d.days.slice(0, day + 1).map((y) => y.healthFactors[n]).filter(Number.isFinite));
+    // Days are read after the keeper acts, so the health each liquidation found counts too.
+    const atLiq = liquidated(n, day).map((e) => Number((/health ([\d.]+)/.exec(e.text) || [])[1]));
+    const low = Math.min(...[...d.days.slice(0, day + 1).map((y) => y.healthFactors[n]), ...atLiq].filter(Number.isFinite));
     const [cls, ic, text] = status(n, hf);
     const w = Number.isFinite(hf) ? Math.min(100, (hf / 3) * 100) : 0;
     return `<tr><td><span class="who-dot" style="background:${COLORS[i % COLORS.length]}"></span>${esc(n)}</td>
