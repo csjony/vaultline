@@ -126,7 +126,7 @@ function chapters() {
   ];
   const liq = d.events.find((e) => e.kind === "liquidate" && !e.reverted);
   if (liq) out.push({ day: liq.day, title: "Ether crashes", text: "A loan's health falls below 1.0; a keeper bot repays half of it and takes collateral worth 5% more." });
-  out.push({ day: last, title: "Day " + last, text: `Lenders' shares are worth ${pct(gain, 2)} more than on day 0, from the interest borrowers paid.` });
+  out.push({ day: last, title: "Lenders come out ahead", text: `Lenders' shares are worth ${pct(gain, 2)} more than on day 0, from the interest borrowers paid.` });
   return out;
 }
 
