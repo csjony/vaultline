@@ -5,78 +5,156 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vaultline: a lending pool, 120 days on a local chain</title>
   <meta name="description" content="An over-collateralised lending pool with a hardened price oracle, run for 120 made-up days on a local EVM: interest, a stalled feed, feeds that disagree, a crash and liquidations.">
+  <meta name="theme-color" content="#15122b">
+  <link rel="preload" href="fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <div>
-      <h1>Vaultline</h1>
-      <p>An over-collateralised lending pool and a price oracle that refuses to guess, run for 120 days on a local chain.</p>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-vault" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+  <path d="m7.9 7.9 2.7 2.7" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+  <path d="m13.4 10.6 2.7-2.7" />
+  <circle cx="7.5" cy="16.5" r=".5" fill="currentColor" />
+  <path d="m7.9 16.1 2.7-2.7" />
+  <circle cx="16.5" cy="16.5" r=".5" fill="currentColor" />
+  <path d="m13.4 13.4 2.7 2.7" />
+  <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-skip-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+  <path d="M3 20V4" /></symbol><symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol><symbol id="i-shield-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="M12 8v4" />
+  <path d="M12 16h.01" /></symbol><symbol id="i-radio-tower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" />
+  <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" />
+  <circle cx="12" cy="9" r="2" />
+  <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" />
+  <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" />
+  <path d="M9.5 18h5" />
+  <path d="m8 22 4-11 4 11" /></symbol><symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol><symbol id="i-gavel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381" />
+  <path d="m16 16 6-6" />
+  <path d="m21.5 10.5-8-8" />
+  <path d="m8 8 6-6" />
+  <path d="m8.5 7.5 8 8" /></symbol><symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M4.929 4.929 19.07 19.071" /></symbol><symbol id="i-arrow-down-to-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3" />
+  <path d="m6 11 6 6 6-6" />
+  <path d="M19 21H5" /></symbol><symbol id="i-arrow-up-from-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 9-6-6-6 6" />
+  <path d="M12 3v14" />
+  <path d="M5 21h14" /></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" />
+  <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" />
+  <path d="m2 16 6 6" />
+  <circle cx="16" cy="9" r="2.9" />
+  <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-fuel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5" />
+  <path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16" />
+  <path d="M2 21h13" />
+  <path d="M3 9h11" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" /></symbol><symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 12.5 8 15l2 2.5" />
+  <path d="m14 12.5 2 2.5-2 2.5" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+  <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol><symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19" />
+  <circle cx="6.5" cy="6.5" r="2.5" />
+  <circle cx="17.5" cy="17.5" r="2.5" /></symbol><symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" />
+  <path d="M15 6h1v4" />
+  <path d="m6.134 14.768.866-.5 2 3.464" />
+  <circle cx="16" cy="8" r="6" /></symbol><symbol id="i-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7" />
+  <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />
+  <path d="M14 18v-7" />
+  <path d="M18 18v-7" />
+  <path d="M3 22h18" />
+  <path d="M6 18v-7" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" /></symbol></svg>
+<a class="skip" href="#main">Skip to the market</a>
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="#"><span class="mark"><svg class="i"><use href="#i-vault"/></svg></span>Vaultline</a>
+    <div class="market"><span class="pair"><b>tUSD</b> lending, <b>tETH</b> collateral</span><span class="net"><i></i>Local EVM (Hardhat)</span></div>
+    <span class="grow"></span>
+    <a class="src" href="https://github.com/csjony/vaultline"><svg class="i sm"><use href="#i-file-code"/></svg>Contracts and tests</a>
+  </div>
+  <div class="kpis" id="kpis" aria-live="polite"></div>
+</header>
+<aside class="note" aria-label="About this demo"><svg class="i sm"><use href="#i-info"/></svg><span>A made-up market. Every figure is read from real transactions against this repository's contracts on Hardhat's in-process EVM, run in CI. No real chain or money.</span></aside>
+<main id="main">
+  <h1 class="vh">Vaultline: a lending pool replayed over 120 days</h1>
+  <section class="replay" aria-label="Replay the 120 days">
+    <button class="play" id="play" aria-label="Play the 120 days"><svg class="i"><use href="#i-play"/></svg></button>
+    <div class="scrub">
+      <label for="day" class="vh">Day</label>
+      <input id="day" type="range" min="0" max="120" value="62" step="1">
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
     </div>
-    <a class="repo" href="https://github.com/csjony/vaultline">Code on GitHub</a>
-  </header>
-  <p class="note">Every number below comes from real transactions against the contracts in this repository, executed on Hardhat's in-process EVM in CI. The people, tokens and the ether price path are made up; no real chain or money is involved.</p>
-  <main>
-    <section class="stats" id="stats"></section>
-    <section class="card">
-      <h2>Ether price and where the oracle got it</h2>
-      <div id="price" class="chart"></div>
-      <p class="legend"><span><i class="sw primary"></i>primary feed</span><span><i class="sw backup"></i>backup feed</span><span><i class="sw refused"></i>no price: the feeds disagree</span></p>
+    <output id="dayout" for="day" class="dayout"></output>
+  </section>
+  <div class="grid">
+    <section class="card wide" aria-labelledby="h-price">
+      <div class="card-head"><h2 id="h-price">Ether price, and where the oracle got it</h2><span class="src-pill" id="src-pill"></span></div>
+      <div id="price" class="chart" role="img"></div>
+      <p class="legend"><span><i class="band primary"></i>Primary feed</span><span><i class="band backup"></i>Backup feed (primary stale)</span><span><i class="band refused"></i>No price: the feeds disagree</span><span><i class="dotm"></i>Liquidation</span></p>
     </section>
-    <div class="cols">
-      <section class="card">
-        <h2>Borrowers' health</h2>
-        <div id="health" class="chart"></div>
-        <p class="muted">Collateral value times the 80% liquidation threshold, over debt. Below 1.0 the keeper bot liquidates half the debt and takes collateral worth 5% more.</p>
-      </section>
-      <section class="card">
-        <h2>Utilisation and interest</h2>
-        <div id="rates" class="chart"></div>
-        <p class="muted">The borrow rate climbs gently to 4.5% at 80% utilisation, then steeply, so lenders can always get their money out.</p>
-      </section>
-    </div>
-    <section class="card">
-      <h2>What happened</h2>
-      <ol id="events" class="events"></ol>
+    <section class="card" aria-labelledby="h-day">
+      <div class="card-head"><h2 id="h-day">On this day</h2></div>
+      <ol class="today" id="today"></ol>
     </section>
-    <div class="cols">
-      <section class="card">
-        <h2>Gas per call</h2>
-        <table id="gas"><thead><tr><th>Function</th><th>Calls</th><th>Average</th><th>Most</th></tr></thead><tbody></tbody></table>
-      </section>
-      <section class="card">
-        <h2>The safeguards this run exercised</h2>
-        <ul class="safe">
-          <li><b>Stale price:</b> on day 30 the primary feed stops; the router switches to the backup and lending carries on.</li>
-          <li><b>Disputed price:</b> on day 44 the feeds disagree by 5% against a 2% tolerance; borrowing stops rather than pick one, and repaying still works.</li>
-          <li><b>Liquidations:</b> a 30% fall puts two borrowers under water; the keeper takes them back above 1.0 a half at a time.</li>
-          <li><b>Interest:</b> lenders' share price rises as borrowers pay, and the rate jumps past the kink.</li>
-        </ul>
-      </section>
-    </div>
-    <div class="cols">
-      <section class="card">
-        <h2>How it's tested</h2>
-        <ul class="tested">
-          <li><b>Oracle:</b> stale and bad rounds, timestamps from the future, a reverting feed, the backup feed's deviation check (fuzzed at the boundary), and the L2 sequencer check with its grace period.</li>
-          <li><b>Pool:</b> the full lend, borrow, repay cycle, interest over a year, liquidation, bad debt and the share inflation attack, with fuzzing of the borrow limit and of repayment.</li>
-          <li><b>Invariants:</b> 128 random sequences of 50 calls, then a check that debts, collateral and shares still add up.</li>
-          <li><b>CI:</b> every push runs these tests, an end-to-end run through viem, and Slither, which fails the build on any high-severity finding.</li>
-        </ul>
-      </section>
-      <section class="card">
-        <h2>Also in the repository: a Solana program</h2>
-        <p style="margin:0 0 8px">A vault that holds SOL until a date its owner picks, written in Rust without a framework, so every check Solana leaves to the program is visible:</p>
-        <ul class="tested">
-          <li>The vault lives at a program-derived address and is created by a CPI to the system program, signed with its seeds.</li>
-          <li>It checks the signer, that it owns the vault account, that the address re-derives from the stored bump, and that the time comes from the real clock.</li>
-          <li>Tests run on hand-built accounts with a fake clock, then on LiteSVM against the program built for the chain.</li>
-        </ul>
-        <p class="muted"><a href="https://github.com/csjony/vaultline/tree/main/solana">solana/ on GitHub</a></p>
-      </section>
-    </div>
-  </main>
-  <footer>Vaultline is a portfolio project, built with AI-assisted engineering. Not audited; not for real funds.</footer>
-  <script src="app.js"></script>
+    <section class="card wide" aria-labelledby="h-pos">
+      <div class="card-head"><h2 id="h-pos">Borrowers' positions</h2><span class="muted small">Health = collateral value × 80% ÷ debt. Below 1.0 the keeper liquidates half the debt for collateral worth 5% more.</span></div>
+      <table class="pos" id="pos"><thead><tr><th>Borrower</th><th>Health factor</th><th class="num">Lowest so far</th><th>Status</th></tr></thead><tbody></tbody></table>
+      <div id="health" class="chart small-chart" role="img"></div>
+    </section>
+    <section class="card" aria-labelledby="h-rates">
+      <div class="card-head"><h2 id="h-rates">Rates</h2></div>
+      <div class="ratebox" id="ratebox"></div>
+      <div id="rates" class="chart small-chart" role="img"></div>
+      <p class="muted small">The borrow rate climbs gently to 4.5% at 80% utilisation, then steeply, so lenders can always get their money out.</p>
+    </section>
+  </div>
+  <section class="card" aria-labelledby="h-log">
+    <div class="card-head"><h2 id="h-log">Transactions</h2>
+      <div class="seg" role="group" aria-label="Show">
+        <button data-k="" aria-pressed="true">All</button><button data-k="liquidate" aria-pressed="false">Liquidations</button><button data-k="refused" aria-pressed="false">Refused</button><button data-k="lend" aria-pressed="false">Lending</button>
+      </div></div>
+    <div class="txwrap" tabindex="0" role="region" aria-label="Transactions table"><table class="tx" id="tx"><thead><tr><th>Day</th><th>Who</th><th>What</th><th class="num">Gas</th><th>Transaction</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <div class="grid three">
+    <section class="card"><div class="card-head"><h2><svg class="i sm"><use href="#i-shield-alert"/></svg>Safeguards this run exercised</h2></div>
+      <ul class="list">
+        <li><b>Stale price.</b> Day 30: the primary feed stops; the router switches to the backup and lending carries on.</li>
+        <li><b>Disputed price.</b> Day 44: the feeds disagree by 5% against a 2% tolerance; borrowing stops rather than pick one, and repaying still works.</li>
+        <li><b>Liquidations.</b> A 30% fall puts two borrowers under water; the keeper takes them back above 1.0 a half at a time.</li>
+      </ul></section>
+    <section class="card"><div class="card-head"><h2><svg class="i sm"><use href="#i-flask-conical"/></svg>How it's tested</h2></div>
+      <ul class="list">
+        <li><b>Oracle:</b> stale and bad rounds, future timestamps, a reverting feed, the backup's deviation check fuzzed at the boundary, the L2 sequencer check.</li>
+        <li><b>Pool:</b> lend, borrow, repay, a year of interest, liquidation, bad debt and the share inflation attack, with fuzzing.</li>
+        <li><b>Invariants:</b> 128 random sequences of 50 calls, then debts, collateral and shares must still add up. Slither fails the build on any high finding.</li>
+      </ul></section>
+    <section class="card"><div class="card-head"><h2><svg class="i sm"><use href="#i-cpu"/></svg>Also here: a Solana program</h2></div>
+      <p class="small">A vault that holds SOL until a date its owner picks, in Rust without a framework, so every check Solana leaves to the program is visible: a program-derived address made by a signed CPI, owner, signer and bump checks, and time from the real clock. Tested on hand-built accounts, then on LiteSVM against the program built for the chain.</p>
+      <p class="small"><a href="https://github.com/csjony/vaultline/tree/main/solana">solana/ on GitHub</a></p></section>
+  </div>
+  <section class="card contracts" aria-labelledby="h-c"><div class="card-head"><h2 id="h-c">Contracts in this run</h2><span class="muted small">Addresses on the local chain; they exist only while CI runs.</span></div><dl id="contracts"></dl>
+    <h3 class="sub">Gas per call</h3><table class="gas" id="gas"><thead><tr><th>Function</th><th class="num">Calls</th><th class="num">Average</th><th class="num">Most</th></tr></thead><tbody></tbody></table></section>
+</main>
+<footer class="foot">Vaultline is a portfolio project by Md. Jamshedul Hoque, built with AI-assisted engineering. Not audited; not for real funds. <span id="gen"></span></footer>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,103 +1,202 @@
-// Draws the run recorded in data.json with plain SVG.
+// Vaultline market replay. Draws the run recorded in data.json; the day slider sets what every panel shows.
 const NS = "http://www.w3.org/2000/svg";
+const $ = (s) => document.querySelector(s);
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent?.appendChild(e); return e; };
 const fmt = (n, d = 0) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (n, d = 1) => `${(n * 100).toFixed(d)}%`;
+const money = (n) => n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `${fmt(n / 1e3, 1)}k` : fmt(n);
+const icon = (n, cls = "sm") => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SOURCE = { primary: "Primary feed", backup: "Backup feed", refused: "No trusted price", none: "No trusted price" };
+const KIND = { deposit: ["Lend", "arrow-down-to-line"], withdraw: ["Withdraw", "arrow-up-from-line"], depositCollateral: ["Add collateral", "coins"], borrow: ["Borrow", "hand-coins"], repay: ["Repay", "rotate-ccw"], liquidate: ["Liquidation", "gavel"], badDebt: ["Bad debt", "triangle-alert"] };
+const COLORS = ["#2563eb", "#d9480f", "#0f9d58", "#9333ea"];
+let d, day = 0, filter = "", timer = null;
 
-// Charts are drawn at the width they're shown at, so labels stay readable on a phone, and redrawn on resize.
-const drawn = [];
-function chart(host, opts) {
-  drawn.push([host, opts]);
-  draw(host, opts);
-}
-function draw(host, { days, series, yMin, yMax, yFmt, bands, refLine, height = 240 }) {
+// --- charts: drawn at the width shown, with a cursor on the chosen day; a click picks a day ---
+const charts = [];
+function chart(host, opts) { charts.push([host, opts]); }
+function draw(host, { series, yMin, yMax, yFmt, bands, refLine, height = 250, marks = [], label }) {
+  const days = d.days.length - 1;
   host.textContent = "";
-  const W = Math.max(300, Math.round(host.clientWidth || 860)), narrow = W < 560;
-  const H = narrow ? Math.round(height * 0.85) : height, L = 46, R = 12, T = 12, B = 26;
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img" });
-  const x = (d) => L + (d / days) * (W - L - R);
+  const W = Math.max(280, Math.round(host.clientWidth || 800)), narrow = W < 520;
+  const H = narrow ? Math.round(height * 0.8) : height, L = 52, R = 14, T = 14, B = 26;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, "aria-hidden": "true" });
+  host.setAttribute("aria-label", label());
+  const x = (v) => L + (v / days) * (W - L - R);
   const y = (v) => T + (1 - (v - yMin) / (yMax - yMin)) * (H - T - B);
-  for (const b of bands ?? []) el("rect", { x: x(b.from), y: T, width: Math.max(1, x(b.to) - x(b.from)), height: H - T - B, fill: b.color }, svg);
+  for (const b of bands ?? []) el("rect", { x: x(b.from), y: T, width: Math.max(1, x(b.to) - x(b.from)), height: H - T - B, class: `band ${b.cls}` }, svg);
   for (let i = 0; i <= 4; i++) {
     const v = yMin + (i / 4) * (yMax - yMin);
-    el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#eef2f7" }, svg);
-    el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = yFmt(v);
+    el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: "gridline" }, svg);
+    el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", class: "axis" }, svg).textContent = yFmt(v);
   }
   const step = narrow ? 40 : 20;
-  for (let d = 0; d <= days; d += step) {
-    el("text", { x: x(d), y: H - 8, "text-anchor": d === 0 ? "start" : d + step > days ? "end" : "middle" }, svg).textContent = `day ${d}`;
-  }
+  for (let t = 0; t <= days; t += step) el("text", { x: x(t), y: H - 7, "text-anchor": t === 0 ? "start" : t + step > days ? "end" : "middle", class: "axis" }, svg).textContent = `day ${t}`;
   if (refLine) {
-    el("line", { x1: L, x2: W - R, y1: y(refLine.v), y2: y(refLine.v), stroke: "#dc2626", "stroke-dasharray": "4 4" }, svg);
-    el("text", { x: W - R, y: y(refLine.v) - 5, "text-anchor": "end", class: "lbl ref" }, svg).textContent = refLine.label;
+    el("line", { x1: L, x2: W - R, y1: y(refLine.v), y2: y(refLine.v), class: "refline" }, svg);
+    el("text", { x: W - R, y: y(refLine.v) - 6, "text-anchor": "end", class: "reflabel" }, svg).textContent = refLine.label;
   }
   for (const s of series) {
-    const pts = s.points.filter((p) => p[1] !== null && p[1] !== undefined && Number.isFinite(p[1]));
-    if (!pts.length) continue;
-    el("path", { d: pts.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(Math.min(yMax, Math.max(yMin, p[1]))).toFixed(1)}`).join(""), fill: "none", stroke: s.color, "stroke-width": s.width ?? 2 }, svg);
+    const pts = s.points.filter((p) => Number.isFinite(p[1]));
+    el("path", { d: pts.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(Math.min(yMax, Math.max(yMin, p[1]))).toFixed(1)}`).join(""), fill: "none", stroke: s.color, "stroke-width": s.width ?? 2, "stroke-dasharray": s.dash ?? "none" }, svg);
   }
-  for (const m of series.flatMap((s) => s.marks ?? [])) {
-    el("circle", { cx: x(m.day), cy: y(m.v), r: 5, fill: m.color, stroke: "#fff", "stroke-width": 2 }, svg).appendChild(el("title")).textContent = m.title;
+  for (const m of marks) el("path", { d: `M${x(m.day)},${y(m.v) - 7} l6,7 l-6,7 l-6,-7 z`, class: "mark" }, svg);
+  // Cursor and the values on the chosen day.
+  el("line", { x1: x(day), x2: x(day), y1: T - 4, y2: H - B, class: "cursor" }, svg);
+  for (const s of series) {
+    const v = s.points[day]?.[1];
+    if (Number.isFinite(v)) el("circle", { cx: x(day), cy: y(Math.min(yMax, Math.max(yMin, v))), r: 4.5, fill: s.color, class: "knob" }, svg);
   }
+  svg.addEventListener("click", (e) => {
+    const r = svg.getBoundingClientRect();
+    setDay(Math.round(((e.clientX - r.left) * (W / r.width) - L) / (W - L - R) * days));
+  });
   host.appendChild(svg);
-  if (series.length > 1 || series[0]?.legend) {
+  if (series.length > 1) {
     const lg = document.createElement("p");
     lg.className = "legend";
-    lg.innerHTML = series.map((s) => `<span><i class="line" style="background:${s.color}"></i>${s.name}</span>`).join("");
+    lg.innerHTML = series.map((s) => `<span><i class="line" style="background:${s.color}"></i>${esc(s.name)}</span>`).join("");
     host.appendChild(lg);
   }
 }
-let resizeTimer;
-addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawn.forEach(([h, o]) => draw(h, o)), 150); });
+const redraw = () => charts.forEach(([h, o]) => draw(h, o));
 
-fetch("data.json").then((r) => r.json()).then((d) => {
-  const days = d.days.length - 1;
-  const first = d.days[0], last = d.days[days];
-  const liq = d.events.filter((e) => e.kind === "liquidate" && !e.reverted);
-  const refused = d.events.filter((e) => e.reverted);
-  const peakU = Math.max(...d.days.map((x) => x.utilisation));
-  document.getElementById("stats").innerHTML = [
-    [`+${((last.sharePrice / first.sharePrice - 1) * 100).toFixed(2)}%`, "lenders' share price over 120 days"],
-    [`${(peakU * 100).toFixed(1)}%`, "highest utilisation"],
-    [String(liq.length), "liquidations by the keeper bot"],
-    [String(refused.length), `transaction${refused.length === 1 ? "" : "s"} refused for want of a trusted price`],
-  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+// --- the panels for the chosen day ---
+const liquidated = (name, upto) => d.events.filter((e) => e.kind === "liquidate" && !e.reverted && e.day <= upto && (e.text || "").includes(name));
+function status(name, hf) {
+  const liq = liquidated(name, day);
+  if (!Number.isFinite(hf)) return d.days[day].source === "refused" ? ["warn", "ban", "Can't be valued: no trusted price"] : ["closed", "circle-check", "No debt"];
+  if (hf < 1) return ["bad", "triangle-alert", "Can be liquidated"];
+  if (liq.length) return ["warn", "gavel", `Liquidated on day ${liq.map((e) => e.day).join(", ")}`];
+  if (hf < 1.15) return ["warn", "triangle-alert", "Close to the line"];
+  return ["ok", "circle-check", "Healthy"];
+}
 
-  // Price, with the oracle's source as background bands.
-  const bands = [];
-  for (const x of d.days) {
-    const color = x.source === "primary" ? "#eef2ff" : x.source === "backup" ? "#fef3c7" : "#fee2e2";
-    bands.push({ from: Math.max(0, x.day - 0.5), to: Math.min(days, x.day + 0.5), color });
-  }
-  const prices = d.days.map((x) => [x.day, x.ethPrice]);
-  chart(document.getElementById("price"), {
-    days, bands, yMin: 1800, yMax: 3400, yFmt: (v) => `$${fmt(v)}`,
-    series: [{ name: "ETH / USD", color: "#4f46e5", points: prices, marks: liq.map((e) => ({ day: e.day, v: d.days[e.day].ethPrice, color: "#dc2626", title: `Day ${e.day}: ${e.text}` })) }],
-  });
+function render() {
+  const x = d.days[day], first = d.days[0];
+  $("#day").value = day;
+  $("#dayout").innerHTML = `<b>Day ${day}</b><span>${x.note ? esc(x.note) : "of 120"}</span>`;
+  $("#src-pill").className = `src-pill ${x.source}`;
+  $("#src-pill").innerHTML = `${icon(x.source === "refused" ? "ban" : "radio-tower")}${SOURCE[x.source] || x.source}: ${x.source === "refused" ? "borrowing paused" : `$${fmt(x.ethPrice)}`}`;
+  const hfs = Object.values(x.healthFactors).filter(Number.isFinite);
+  $("#kpis").innerHTML = [
+    ["Lent", `${money(x.totalAssets)}`, "tUSD"],
+    ["Borrowed", `${money(x.totalDebt)}`, "tUSD"],
+    ["Utilisation", pct(x.utilisation), x.utilisation > d.params.kink ? "past the kink" : `kink at ${pct(d.params.kink, 0)}`],
+    ["Supply rate", pct(x.supplyRate, 2), "a year"],
+    ["Borrow rate", pct(x.borrowRate, 2), "a year"],
+    ["Share price", (x.sharePrice).toFixed(4), `+${pct(x.sharePrice / first.sharePrice - 1, 2)} since day 0`],
+    ["Lowest health", hfs.length ? Math.min(...hfs).toFixed(2) : "–", hfs.length ? "liquidation below 1.00" : "no trusted price today"],
+  ].map(([k, v, s]) => `<div class="kpi${k === "Lowest health" && Math.min(...hfs) < 1 ? " bad" : ""}"><span>${k}</span><b>${v}</b><small>${s}</small></div>`).join("");
 
-  const colors = ["#0ea5e9", "#f97316", "#22c55e", "#a855f7"];
   const names = Object.keys(first.healthFactors);
-  chart(document.getElementById("health"), {
-    days, yMin: 0.8, yMax: 3.2, yFmt: (v) => v.toFixed(1), refLine: { v: 1, label: "liquidation at 1.0" },
-    series: names.map((n, i) => ({ name: n, color: colors[i], points: d.days.map((x) => [x.day, x.healthFactors[n]]) })),
-  });
-  chart(document.getElementById("rates"), {
-    days, yMin: 0, yMax: 1, yFmt: (v) => `${Math.round(v * 100)}%`, refLine: { v: d.params.kink, label: "kink at 80%" },
-    series: [
-      { name: "utilisation", color: "#334155", points: d.days.map((x) => [x.day, x.utilisation]) },
-      { name: "borrow rate", color: "#dc2626", points: d.days.map((x) => [x.day, x.borrowRate]) },
-      { name: "supply rate", color: "#16a34a", points: d.days.map((x) => [x.day, x.supplyRate]) },
-    ],
-  });
-
-  const notes = d.days.filter((x) => x.note && x.day > 0).map((x) => ({ day: x.day, kind: "note", text: x.note }));
-  const evs = [...d.events.filter((e) => e.day > 0), ...notes].sort((a, b) => a.day - b.day || (a.kind === "note" ? -1 : 1));
-  document.getElementById("events").innerHTML = evs.map((e) => {
-    const cls = e.reverted ? "refused" : e.kind === "badDebt" ? "bad" : "";
-    const meta = e.reverted ? `refused: ${e.reverted}` : e.gas ? `gas ${fmt(Number(e.gas))} · ${e.tx.slice(0, 10)}…` : "";
-    return `<li><span class="d">day ${e.day}</span><span class="${cls}">${e.who ? `<span class="who">${e.who}</span> ` : ""}${e.text}${meta ? `<span class="meta">${meta}</span>` : ""}</span></li>`;
+  $("#pos tbody").innerHTML = names.map((n, i) => {
+    const hf = x.healthFactors[n];
+    const low = Math.min(...d.days.slice(0, day + 1).map((y) => y.healthFactors[n]).filter(Number.isFinite));
+    const [cls, ic, text] = status(n, hf);
+    const w = Number.isFinite(hf) ? Math.min(100, (hf / 3) * 100) : 0;
+    return `<tr><td><span class="who-dot" style="background:${COLORS[i % COLORS.length]}"></span>${esc(n)}</td>
+      <td><div class="hf"><b>${Number.isFinite(hf) ? hf.toFixed(2) : "–"}</b><span class="hfbar"><i style="width:${w}%" class="${cls}"></i><em style="left:${(1 / 3) * 100}%"></em></span></div></td>
+      <td class="num">${Number.isFinite(low) ? low.toFixed(2) : "–"}</td><td><span class="st ${cls}">${icon(ic)}${text}</span></td></tr>`;
   }).join("");
 
-  document.querySelector("#gas tbody").innerHTML = Object.entries(d.gas).sort((a, b) => b[1].avg - a[1].avg)
-    .map(([k, v]) => `<tr><td>${k}</td><td>${v.calls}</td><td>${fmt(v.avg)}</td><td>${fmt(v.max)}</td></tr>`).join("");
+  $("#ratebox").innerHTML = `<div><span>Utilisation</span><b>${pct(x.utilisation)}</b></div><div><span>Borrow</span><b>${pct(x.borrowRate, 2)}</b></div><div><span>Supply</span><b>${pct(x.supplyRate, 2)}</b></div>`;
+
+  const todays = [...(x.note && day > 0 ? [{ kind: "note", text: x.note }] : []), ...d.events.filter((e) => e.day === day)];
+  $("#today").innerHTML = todays.length ? todays.map((e) => {
+    if (e.kind === "note") return `<li class="note-ev">${icon("activity")}<span>${esc(e.text)}</span></li>`;
+    const [label, ic] = e.reverted ? ["Refused", "ban"] : KIND[e.kind] || [e.kind, "activity"];
+    return `<li class="${e.reverted ? "refused" : e.kind}">${icon(ic)}<span><b>${esc(e.who || "")}</b> ${esc(e.text)}${e.reverted ? `<small>reverted: <code>${esc(e.reverted)}</code></small>` : e.gas ? `<small>${label} · gas ${fmt(Number(e.gas))}</small>` : ""}</span></li>`;
+  }).join("") : `<li class="quiet">${icon("percent")}<span>No transactions. Interest accrued: the borrow rate was ${pct(x.borrowRate, 2)} a year.</span></li>`;
+  $("#today").insertAdjacentHTML("beforeend", `<li class="jumps"><span>Go to</span>${jumpDays().map(([t, n]) => `<button data-day="${t}" class="${t === day ? "on" : ""}">${n}</button>`).join("")}</li>`);
+
+  txTable();
+  redraw();
+}
+
+function jumpDays() {
+  const out = [[20, "the kink"], [30, "feed stops"], [44, "feeds disagree"]];
+  const liq = d.events.find((e) => e.kind === "liquidate" && !e.reverted);
+  if (liq) out.push([liq.day, "first liquidation"]);
+  out.push([d.days.length - 1, "the end"]);
+  return out;
+}
+
+function txTable() {
+  const rows = d.events.filter((e) => !filter || (filter === "refused" ? e.reverted : filter === "lend" ? ["deposit", "withdraw"].includes(e.kind) : e.kind === filter && !e.reverted));
+  $("#tx tbody").innerHTML = rows.map((e) => {
+    const [label, ic] = e.reverted ? ["Refused", "ban"] : KIND[e.kind] || [e.kind, "activity"];
+    return `<tr class="${e.day === day ? "on" : ""}${e.reverted ? " refused" : ""}"><td><button class="daybtn" data-day="${e.day}">${e.day}</button></td><td>${esc(e.who || "")}</td>
+      <td><span class="kind ${e.reverted ? "refused" : e.kind}">${icon(ic)}${label}</span> ${esc(e.text)}${e.reverted ? ` <code>${esc(e.reverted)}</code>` : ""}</td>
+      <td class="num">${e.gas ? fmt(Number(e.gas)) : "–"}</td><td class="mono">${e.tx ? `${esc(e.tx.slice(0, 10))}…${esc(e.tx.slice(-4))}` : "not mined"}</td></tr>`;
+  }).join("") || `<tr><td colspan="5" class="empty">No transactions of this kind.</td></tr>`;
+}
+
+function setDay(n) {
+  const max = d.days.length - 1;
+  day = Math.max(0, Math.min(max, Number.isFinite(n) ? n : 0));
+  render();
+}
+function play() {
+  const btn = $("#play");
+  if (timer) { clearInterval(timer); timer = null; btn.innerHTML = icon("play", ""); btn.setAttribute("aria-label", "Play the 120 days"); return; }
+  if (day >= d.days.length - 1) setDay(0);
+  btn.innerHTML = icon("pause", ""); btn.setAttribute("aria-label", "Pause");
+  const speed = matchMedia("(prefers-reduced-motion: reduce)").matches ? 400 : 110;
+  timer = setInterval(() => { if (day >= d.days.length - 1) return play(); setDay(day + 1); }, speed);
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-day]");
+  if (b) { setDay(Number(b.dataset.day)); return; }
+  const k = e.target.closest(".seg [data-k]");
+  if (k) { filter = k.dataset.k; document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === k))); txTable(); }
+});
+let resizeTimer;
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(redraw, 150); });
+
+fetch("data.json").then((r) => { if (!r.ok) throw new Error(`data.json: ${r.status}`); return r.json(); }).then((data) => {
+  d = data;
+  const days = d.days.length - 1;
+  const liq = d.events.filter((e) => e.kind === "liquidate" && !e.reverted);
+  $("#day").max = days;
+  // Ticks under the slider for what happened, so the track itself is a timeline.
+  $("#ticks").innerHTML = [...d.days.filter((x) => x.note && x.day > 0).map((x) => [x.day, "note"]), ...liq.map((e) => [e.day, "liq"]), ...d.events.filter((e) => e.reverted).map((e) => [e.day, "ref"])]
+    .map(([t, c]) => `<i class="t-${c}" style="left:${(t / days) * 100}%"></i>`).join("");
+
+  const bands = d.days.map((x) => ({ from: Math.max(0, x.day - 0.5), to: Math.min(days, x.day + 0.5), cls: x.source }));
+  chart($("#price"), {
+    bands, yMin: 1800, yMax: 3400, yFmt: (v) => `$${fmt(v)}`,
+    series: [{ name: "ETH / USD", color: "#3b2f8f", width: 2.4, points: d.days.map((x) => [x.day, x.ethPrice]) }],
+    marks: liq.map((e) => ({ day: e.day, v: d.days[e.day].ethPrice })),
+    label: () => `Ether price over ${days} days; on day ${day} it was $${fmt(d.days[day].ethPrice)} from the ${SOURCE[d.days[day].source] || d.days[day].source}.`,
+  });
+  const names = Object.keys(d.days[0].healthFactors);
+  chart($("#health"), {
+    height: 190, yMin: 0.8, yMax: 3.2, yFmt: (v) => v.toFixed(1), refLine: { v: 1, label: "liquidation below 1.0" },
+    series: names.map((n, i) => ({ name: n, color: COLORS[i % COLORS.length], points: d.days.map((x) => [x.day, x.healthFactors[n]]) })),
+    label: () => `Health factors over time; on day ${day}: ${names.map((n) => `${n} ${Number.isFinite(d.days[day].healthFactors[n]) ? d.days[day].healthFactors[n].toFixed(2) : "no debt"}`).join(", ")}.`,
+  });
+  chart($("#rates"), {
+    height: 190, yMin: 0, yMax: 1, yFmt: (v) => `${Math.round(v * 100)}%`, refLine: { v: d.params.kink, label: "kink at 80%" },
+    series: [
+      { name: "Utilisation", color: "#475569", points: d.days.map((x) => [x.day, x.utilisation]) },
+      { name: "Borrow rate", color: "#c2410c", points: d.days.map((x) => [x.day, x.borrowRate]) },
+      { name: "Supply rate", color: "#047857", points: d.days.map((x) => [x.day, x.supplyRate]), dash: "5 3" },
+    ],
+    label: () => `Utilisation and rates; on day ${day} utilisation was ${pct(d.days[day].utilisation)}, borrowing cost ${pct(d.days[day].borrowRate, 2)}.`,
+  });
+
+  $("#contracts").innerHTML = Object.entries(d.contracts).map(([k, v]) => `<div><dt>${esc({ pool: "Lending pool", oracle: "Oracle router", loanToken: "tUSD (loan token)", collateralToken: "tETH (collateral)" }[k] || k)}</dt><dd class="mono">${esc(v)}</dd></div>`).join("");
+  $("#gas tbody").innerHTML = Object.entries(d.gas).sort((a, b) => b[1].avg - a[1].avg)
+    .map(([k, v]) => `<tr><td class="mono">${esc(k)}</td><td class="num">${v.calls}</td><td class="num">${fmt(v.avg)}</td><td class="num">${fmt(v.max)}</td></tr>`).join("");
+  if (d.generatedAt) $("#gen").textContent = `Run by CI on ${new Date(d.generatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}.`;
+
+  $("#day").addEventListener("input", (e) => setDay(Number(e.target.value)));
+  $("#play").addEventListener("click", play);
+  const hash = Number((location.hash.match(/day=(\d+)/) || [])[1]);
+  setDay(Number.isFinite(hash) && hash >= 0 ? hash : (liq[0]?.day ?? days));
   document.body.dataset.ready = "1";
+}).catch((e) => {
+  $("#main").insertAdjacentHTML("afterbegin", `<p class="error" role="alert">Couldn't load the run: ${esc(e.message)}. <button onclick="location.reload()">Try again</button></p>`);
 });

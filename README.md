@@ -22,7 +22,7 @@
 
 > Portfolio project, built with AI-assisted engineering. Not audited and never deployed with real funds: it runs on local chains only, and every token, price and person in the simulation is made up.
 
-![Vaultline simulation: the ether price with the oracle's source, borrowers' health factors through a crash, utilisation and rates, and the events of the run](docs/walkthrough.gif)
+![Vaultline market replay: a day slider drives the ether price with the oracle's source, borrowers' health, rates and the transactions of the run](docs/walkthrough.gif)
 
 Lenders deposit a dollar token and get ERC-4626 shares that grow as borrowers pay interest. Borrowers post ether as collateral and borrow up to 75% of its value; past 80%, anyone can repay half the loan and take collateral worth 5% more. The rate follows utilisation and climbs steeply past 80%, so lenders can always get out. Every price comes through `OracleRouter`, which would rather stop the pool than use a price it can't trust, and repaying a loan never needs a price at all.
 
