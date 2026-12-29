@@ -9,7 +9,7 @@ const icon = (n, cls = "sm") => `<svg class="i ${cls}" aria-hidden="true"><use h
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SOURCE = { primary: "Primary feed", backup: "Backup feed", refused: "No trusted price", none: "No trusted price" };
 const KIND = { deposit: ["Lend", "arrow-down-to-line"], withdraw: ["Withdraw", "arrow-up-from-line"], depositCollateral: ["Add collateral", "coins"], borrow: ["Borrow", "hand-coins"], repay: ["Repay", "rotate-ccw"], liquidate: ["Liquidation", "gavel"], badDebt: ["Bad debt", "triangle-alert"] };
-const COLORS = ["#2563eb", "#d9480f", "#0f9d58", "#9333ea"];
+const COLORS = ["#60a5fa", "#fb923c", "#4ade80", "#c084fc"];
 let d, day = 0, filter = "", timer = null;
 
 // --- charts: drawn at the width shown, with a cursor on the chosen day; a click picks a day ---
@@ -167,7 +167,7 @@ fetch("data.json").then((r) => { if (!r.ok) throw new Error(`data.json: ${r.stat
   const bands = d.days.map((x) => ({ from: Math.max(0, x.day - 0.5), to: Math.min(days, x.day + 0.5), cls: x.source }));
   chart($("#price"), {
     bands, yMin: 1800, yMax: 3400, yFmt: (v) => `$${fmt(v)}`,
-    series: [{ name: "ETH / USD", color: "#3b2f8f", width: 2.4, points: d.days.map((x) => [x.day, x.ethPrice]) }],
+    series: [{ name: "ETH / USD", color: "#a99cff", width: 2.4, points: d.days.map((x) => [x.day, x.ethPrice]) }],
     marks: liq.map((e) => ({ day: e.day, v: d.days[e.day].ethPrice })),
     label: () => `Ether price over ${days} days; on day ${day} it was $${fmt(d.days[day].ethPrice)} from the ${SOURCE[d.days[day].source] || d.days[day].source}.`,
   });
@@ -180,9 +180,9 @@ fetch("data.json").then((r) => { if (!r.ok) throw new Error(`data.json: ${r.stat
   chart($("#rates"), {
     height: 190, yMin: 0, yMax: 1, yFmt: (v) => `${Math.round(v * 100)}%`, refLine: { v: d.params.kink, label: "kink at 80%" },
     series: [
-      { name: "Utilisation", color: "#475569", points: d.days.map((x) => [x.day, x.utilisation]) },
-      { name: "Borrow rate", color: "#c2410c", points: d.days.map((x) => [x.day, x.borrowRate]) },
-      { name: "Supply rate", color: "#047857", points: d.days.map((x) => [x.day, x.supplyRate]), dash: "5 3" },
+      { name: "Utilisation", color: "#94a3b8", points: d.days.map((x) => [x.day, x.utilisation]) },
+      { name: "Borrow rate", color: "#fb923c", points: d.days.map((x) => [x.day, x.borrowRate]) },
+      { name: "Supply rate", color: "#4ade80", points: d.days.map((x) => [x.day, x.supplyRate]), dash: "5 3" },
     ],
     label: () => `Utilisation and rates; on day ${day} utilisation was ${pct(d.days[day].utilisation)}, borrowing cost ${pct(d.days[day].borrowRate, 2)}.`,
   });
