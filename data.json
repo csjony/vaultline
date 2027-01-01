@@ -1,0 +1,2280 @@
+{
+ "note": "Made-up market. Every figure comes from transactions on Hardhat's in-process EVM, run by scripts/simulate.ts.",
+ "generatedAt": "2027-01-01T19:14:01.704Z",
+ "contracts": {
+  "pool": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+  "oracle": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+  "loanToken": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "collateralToken": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512"
+ },
+ "params": {
+  "maxLtv": 0.75,
+  "liquidationThreshold": 0.8,
+  "liquidationBonus": 0.05,
+  "closeFactor": 0.5,
+  "kink": 0.8,
+  "baseRate": 0.005,
+  "slope1": 0.04,
+  "slope2": 0.75,
+  "heartbeatSeconds": 3600,
+  "maxDeviation": 0.02
+ },
+ "days": [
+  {
+   "day": 0,
+   "ethPrice": 3000,
+   "source": "primary",
+   "note": "Market opens",
+   "totalAssets": 800000.0028,
+   "totalDebt": 580000.0028,
+   "utilisation": 0.7250000009625,
+   "borrowRate": 0.041250000048125,
+   "supplyRate": 0.02990625007459375,
+   "sharePrice": 1,
+   "healthFactors": {
+    "Bo": 1.4399999891208002,
+    "Cleo": 1.1294117580556402,
+    "Dev": 1.5999999948444446,
+    "Eli": 2.999999999975
+   }
+  },
+  {
+   "day": 1,
+   "ethPrice": 3021.91,
+   "source": "primary",
+   "totalAssets": 800065.553022,
+   "totalDebt": 580065.553022,
+   "utilisation": 0.7250225320050112,
+   "borrowRate": 0.041251126600250564,
+   "supplyRate": 0.029907996255772933,
+   "sharePrice": 1.000081,
+   "healthFactors": {
+    "Bo": 1.450352873612648,
+    "Cleo": 1.1375316674703166,
+    "Dev": 1.6115031998808578,
+    "Eli": 3.021568509503281
+   }
+  },
+  {
+   "day": 2,
+   "ethPrice": 3043.26,
+   "source": "primary",
+   "totalAssets": 800131.103243,
+   "totalDebt": 580131.103243,
+   "utilisation": 0.7250450593554967,
+   "borrowRate": 0.041252252967774836,
+   "supplyRate": 0.02990974220156827,
+   "sharePrice": 1.000163,
+   "healthFactors": {
+    "Bo": 1.460434679255884,
+    "Cleo": 1.14543896602865,
+    "Dev": 1.6227052062033378,
+    "Eli": 3.0425722714159873
+   }
+  },
+  {
+   "day": 3,
+   "ethPrice": 3063.53,
+   "source": "primary",
+   "totalAssets": 800196.653465,
+   "totalDebt": 580196.653465,
+   "utilisation": 0.725067583015551,
+   "borrowRate": 0.04125337915077755,
+   "supplyRate": 0.029911487912078403,
+   "sharePrice": 1.000245,
+   "healthFactors": {
+    "Bo": 1.4699959825374125,
+    "Cleo": 1.1529380274398864,
+    "Dev": 1.6333288765659089,
+    "Eli": 3.0624916534002513
+   }
+  },
+  {
+   "day": 4,
+   "ethPrice": 3082.2,
+   "source": "primary",
+   "totalAssets": 800262.203686,
+   "totalDebt": 580262.203686,
+   "utilisation": 0.7250901029853939,
+   "borrowRate": 0.04125450514926969,
+   "supplyRate": 0.029913233387295422,
+   "sharePrice": 1.000327,
+   "healthFactors": {
+    "Bo": 1.478787472643003,
+    "Cleo": 1.1598333138101837,
+    "Dev": 1.6430971989515537,
+    "Eli": 3.0808072579225074
+   }
+  },
+  {
+   "day": 5,
+   "ethPrice": 3098.82,
+   "source": "primary",
+   "totalAssets": 800327.753908,
+   "totalDebt": 580327.753908,
+   "utilisation": 0.7251126192666191,
+   "borrowRate": 0.04125563096333095,
+   "supplyRate": 0.029914978627317936,
+   "sharePrice": 1.000409,
+   "healthFactors": {
+    "Bo": 1.4865935324317727,
+    "Cleo": 1.165955713650386,
+    "Dev": 1.6517705987316489,
+    "Eli": 3.0970698826128493
+   }
+  },
+  {
+   "day": 6,
+   "ethPrice": 3112.98,
+   "source": "primary",
+   "totalAssets": 800393.304129,
+   "totalDebt": 580393.304129,
+   "utilisation": 0.7251351318594459,
+   "borrowRate": 0.041256756592972295,
+   "supplyRate": 0.02991672363213803,
+   "sharePrice": 1.000491,
+   "healthFactors": {
+    "Bo": 1.4932178291377307,
+    "Cleo": 1.1711512404887305,
+    "Dev": 1.6591309284405504,
+    "Eli": 3.110870500851791
+   }
+  },
+  {
+   "day": 7,
+   "ethPrice": 3124.33,
+   "source": "primary",
+   "totalAssets": 800458.854351,
+   "totalDebt": 580458.854351,
+   "utilisation": 0.7251576407654673,
+   "borrowRate": 0.041257882038273366,
+   "supplyRate": 0.029918468401854265,
+   "sharePrice": 1.000573,
+   "healthFactors": {
+    "Bo": 1.4984928959366242,
+    "Cleo": 1.1752885477903727,
+    "Dev": 1.6649921138018144,
+    "Eli": 3.1218602234297776
+   }
+  },
+  {
+   "day": 8,
+   "ethPrice": 3132.63,
+   "source": "primary",
+   "totalAssets": 800524.404573,
+   "totalDebt": 580524.404573,
+   "utilisation": 0.7251801459852456,
+   "borrowRate": 0.04125900729926228,
+   "supplyRate": 0.02992021293648534,
+   "sharePrice": 1.000655,
+   "healthFactors": {
+    "Bo": 1.5023040939393173,
+    "Cleo": 1.1782777227009344,
+    "Dev": 1.6692267782713943,
+    "Eli": 3.12980021932598
+   }
+  },
+  {
+   "day": 9,
+   "ethPrice": 3137.7,
+   "source": "primary",
+   "totalAssets": 800589.954794,
+   "totalDebt": 580589.954794,
+   "utilisation": 0.725202647519343,
+   "borrowRate": 0.04126013237596715,
+   "supplyRate": 0.029921957236049943,
+   "sharePrice": 1.000737,
+   "healthFactors": {
+    "Bo": 1.504565606771769,
+    "Cleo": 1.1800514582543729,
+    "Dev": 1.6717395703138038,
+    "Eli": 3.1345117044369104
+   }
+  },
+  {
+   "day": 10,
+   "ethPrice": 3139.45,
+   "source": "primary",
+   "totalAssets": 800655.505016,
+   "totalDebt": 580655.505016,
+   "utilisation": 0.7252251453693513,
+   "borrowRate": 0.04126125726846756,
+   "supplyRate": 0.029923701300646595,
+   "sharePrice": 1.000819,
+   "healthFactors": {
+    "Bo": 1.5052348080198321,
+    "Cleo": 1.1805763219807295,
+    "Dev": 1.6724831272631373,
+    "Eli": 3.1359058737115606
+   }
+  },
+  {
+   "day": 11,
+   "ethPrice": 3137.89,
+   "source": "primary",
+   "totalAssets": 800721.055237,
+   "totalDebt": 580721.055237,
+   "utilisation": 0.7252476395354888,
+   "borrowRate": 0.04126238197677444,
+   "supplyRate": 0.029925445130267358,
+   "sharePrice": 1.000901,
+   "healthFactors": {
+    "Bo": 1.5043170309385285,
+    "Cleo": 1.1798564968192358,
+    "Dev": 1.671463374949983,
+    "Eli": 3.133993838108409
+   }
+  },
+  {
+   "day": 12,
+   "ethPrice": 3133.12,
+   "source": "primary",
+   "totalAssets": 800786.605459,
+   "totalDebt": 580786.605459,
+   "utilisation": 0.7252701300193465,
+   "borrowRate": 0.04126350650096732,
+   "supplyRate": 0.029927188725010715,
+   "sharePrice": 1.000983,
+   "healthFactors": {
+    "Bo": 1.501860747858326,
+    "Cleo": 1.1779300002840425,
+    "Dev": 1.6687341715195263,
+    "Eli": 3.1288765816500335
+   }
+  },
+  {
+   "day": 13,
+   "ethPrice": 3125.32,
+   "source": "primary",
+   "totalAssets": 800852.15568,
+   "totalDebt": 580852.15568,
+   "utilisation": 0.7252926168211422,
+   "borrowRate": 0.04126463084105711,
+   "supplyRate": 0.029928932084868725,
+   "sharePrice": 1.001065,
+   "healthFactors": {
+    "Bo": 1.4979527529004906,
+    "Cleo": 1.1748649061899943,
+    "Dev": 1.6643919548763824,
+    "Eli": 3.120734925434166
+   }
+  },
+  {
+   "day": 14,
+   "ethPrice": 3114.77,
+   "source": "primary",
+   "totalAssets": 800917.705902,
+   "totalDebt": 580917.705902,
+   "utilisation": 0.7253150999424663,
+   "borrowRate": 0.041265754997123316,
+   "supplyRate": 0.029930675209939826,
+   "sharePrice": 1.001147,
+   "healthFactors": {
+    "Bo": 1.4927277251605264,
+    "Cleo": 1.1707668452121558,
+    "Dev": 1.6585863684772872,
+    "Eli": 3.1098494508910846
+   }
+  },
+  {
+   "day": 15,
+   "ethPrice": 3101.82,
+   "source": "primary",
+   "totalAssets": 800983.256124,
+   "totalDebt": 580983.256124,
+   "utilisation": 0.7253375793838793,
+   "borrowRate": 0.04126687896919397,
+   "supplyRate": 0.029932418100242667,
+   "sharePrice": 1.001229,
+   "healthFactors": {
+    "Bo": 1.4863538261102742,
+    "Cleo": 1.1657677086953244,
+    "Dev": 1.6515042583945319,
+    "Eli": 3.096570494433525
+   }
+  },
+  {
+   "day": 16,
+   "ethPrice": 3086.87,
+   "source": "primary",
+   "totalAssets": 801048.806345,
+   "totalDebt": 581048.806345,
+   "utilisation": 0.7253600551459417,
+   "borrowRate": 0.041268002757297084,
+   "supplyRate": 0.02993416075579589,
+   "sharePrice": 1.001311,
+   "healthFactors": {
+    "Bo": 1.4790230980098455,
+    "Cleo": 1.1600181180202274,
+    "Dev": 1.6433590048998197,
+    "Eli": 3.0812981441320426
+   }
+  },
+  {
+   "day": 17,
+   "ethPrice": 3070.41,
+   "source": "primary",
+   "totalAssets": 801114.356567,
+   "totalDebt": 581114.356567,
+   "utilisation": 0.7253825272302424,
+   "borrowRate": 0.04126912636151212,
+   "supplyRate": 0.02993590317669788,
+   "sharePrice": 1.001392,
+   "healthFactors": {
+    "Bo": 1.4709706136352279,
+    "Cleo": 1.1537024439861083,
+    "Dev": 1.6344117999959944,
+    "Eli": 3.064522134873614
+   }
+  },
+  {
+   "day": 18,
+   "ethPrice": 3052.93,
+   "source": "primary",
+   "totalAssets": 801179.906788,
+   "totalDebt": 581179.906788,
+   "utilisation": 0.7254049956369985,
+   "borrowRate": 0.04127024978184993,
+   "supplyRate": 0.029937645362940683,
+   "sharePrice": 1.001474,
+   "healthFactors": {
+    "Bo": 1.4624313396866269,
+    "Cleo": 1.1470049742128263,
+    "Dev": 1.6249237177935631,
+    "Eli": 3.0467319806771394
+   }
+  },
+  {
+   "day": 19,
+   "ethPrice": 3034.99,
+   "source": "primary",
+   "totalAssets": 801245.45701,
+   "totalDebt": 581245.45701,
+   "utilisation": 0.725427460367798,
+   "borrowRate": 0.0412713730183899,
+   "supplyRate": 0.02993938731462265,
+   "sharePrice": 1.001556,
+   "healthFactors": {
+    "Bo": 1.4536736648963364,
+    "Cleo": 1.1401362096614454,
+    "Dev": 1.61519296798816,
+    "Eli": 3.028486824723742
+   }
+  },
+  {
+   "day": 20,
+   "ethPrice": 3017.13,
+   "source": "primary",
+   "note": "Borrowing passes 80% of the pool, and the borrow rate jumps",
+   "totalAssets": 801311.00799,
+   "totalDebt": 731311.00799,
+   "utilisation": 0.912643156899108,
+   "borrowRate": 0.46741183837165523,
+   "supplyRate": 0.42658021574352306,
+   "sharePrice": 1.001638,
+   "healthFactors": {
+    "Bo": 1.4449562767013786,
+    "Cleo": 1.1332990424387746,
+    "Dev": 1.6055069810568194,
+    "Eli": 1.339600901353614
+   }
+  },
+  {
+   "day": 21,
+   "ethPrice": 2999.91,
+   "source": "primary",
+   "totalAssets": 802247.543036,
+   "totalDebt": 732247.543036,
+   "utilisation": 0.9127451363265081,
+   "borrowRate": 0.4677942612244054,
+   "supplyRate": 0.42697693673402803,
+   "sharePrice": 1.002809,
+   "healthFactors": {
+    "Bo": 1.4348717853505166,
+    "Cleo": 1.125389637444765,
+    "Dev": 1.5943019906238105,
+    "Eli": 1.330251695489057
+   }
+  },
+  {
+   "day": 22,
+   "ethPrice": 2983.85,
+   "source": "primary",
+   "totalAssets": 803184.078081,
+   "totalDebt": 733184.078081,
+   "utilisation": 0.912846877932084,
+   "borrowRate": 0.46817579224531486,
+   "supplyRate": 0.4273728102745156,
+   "sharePrice": 1.00398,
+   "healthFactors": {
+    "Bo": 1.4253671819314315,
+    "Cleo": 1.1179350465156483,
+    "Dev": 1.5837413201177015,
+    "Eli": 1.321440096472166
+   }
+  },
+  {
+   "day": 23,
+   "ethPrice": 2969.45,
+   "source": "primary",
+   "totalAssets": 804120.613126,
+   "totalDebt": 734120.613126,
+   "utilisation": 0.912948382546896,
+   "borrowRate": 0.46855643455085993,
+   "supplyRate": 0.42776783905514815,
+   "sharePrice": 1.00515,
+   "healthFactors": {
+    "Bo": 1.4166787894080652,
+    "Cleo": 1.11112062099048,
+    "Dev": 1.574087550602861,
+    "Eli": 1.3133851963670702
+   }
+  },
+  {
+   "day": 24,
+   "ethPrice": 2957.18,
+   "source": "primary",
+   "totalAssets": 805057.148172,
+   "totalDebt": 735057.148172,
+   "utilisation": 0.913049650998137,
+   "borrowRate": 0.46893619124301344,
+   "supplyRate": 0.42816202575482903,
+   "sharePrice": 1.006321,
+   "healthFactors": {
+    "Bo": 1.4090274320268497,
+    "Cleo": 1.1051195563680278,
+    "Dev": 1.5655860423698738,
+    "Eli": 1.3062917185901153
+   }
+  },
+  {
+   "day": 25,
+   "ethPrice": 2947.43,
+   "source": "primary",
+   "totalAssets": 805993.683217,
+   "totalDebt": 735993.683217,
+   "utilisation": 0.913150684108831,
+   "borrowRate": 0.4693150654081164,
+   "supplyRate": 0.42855537304000224,
+   "sharePrice": 1.007492,
+   "healthFactors": {
+    "Bo": 1.4025947404469672,
+    "Cleo": 1.100074308068348,
+    "Dev": 1.558438607255282,
+    "Eli": 1.3003280506387216
+   }
+  },
+  {
+   "day": 26,
+   "ethPrice": 2940.52,
+   "source": "primary",
+   "totalAssets": 806930.218262,
+   "totalDebt": 736930.218262,
+   "utilisation": 0.9132514826985053,
+   "borrowRate": 0.4696930601193949,
+   "supplyRate": 0.42894788356723557,
+   "sharePrice": 1.008662,
+   "healthFactors": {
+    "Bo": 1.3975281534233923,
+    "Cleo": 1.0961005143125404,
+    "Dev": 1.5528090660738998,
+    "Eli": 1.2956308811427415
+   }
+  },
+  {
+   "day": 27,
+   "ethPrice": 2936.7,
+   "source": "primary",
+   "totalAssets": 807866.753308,
+   "totalDebt": 737866.753308,
+   "utilisation": 0.9133520475828859,
+   "borrowRate": 0.47007017843582233,
+   "supplyRate": 0.42933955998201084,
+   "sharePrice": 1.009833,
+   "healthFactors": {
+    "Bo": 1.3939411347761128,
+    "Cleo": 1.0932871663494446,
+    "Dev": 1.5488234897870243,
+    "Eli": 1.2923054009946444
+   }
+  },
+  {
+   "day": 28,
+   "ethPrice": 2936.13,
+   "source": "primary",
+   "totalAssets": 808803.288353,
+   "totalDebt": 738803.288353,
+   "utilisation": 0.9134523795735995,
+   "borrowRate": 0.4704464234009981,
+   "supplyRate": 0.42973040491753084,
+   "sharePrice": 1.011004,
+   "healthFactors": {
+    "Bo": 1.3919039075567357,
+    "Cleo": 1.0916893410769204,
+    "Dev": 1.546559903983014,
+    "Eli": 1.2904167131060817
+   }
+  },
+  {
+   "day": 29,
+   "ethPrice": 2938.88,
+   "source": "primary",
+   "totalAssets": 809739.823398,
+   "totalDebt": 739739.823398,
+   "utilisation": 0.9135524794788389,
+   "borrowRate": 0.4708217980456457,
+   "supplyRate": 0.4301204209972848,
+   "sharePrice": 1.012174,
+   "healthFactors": {
+    "Bo": 1.3914437277420517,
+    "Cleo": 1.0913284157317031,
+    "Dev": 1.546048593080674,
+    "Eli": 1.28999008615714
+   }
+  },
+  {
+   "day": 30,
+   "ethPrice": 2944.93,
+   "source": "backup",
+   "note": "Primary ether feed stops updating",
+   "totalAssets": 810676.358444,
+   "totalDebt": 745676.358444,
+   "utilisation": 0.9198200375242717,
+   "borrowRate": 0.4943251407160188,
+   "supplyRate": 0.45469016948259927,
+   "sharePrice": 1.013345,
+   "healthFactors": {
+    "Bo": 1.3925451558925714,
+    "Cleo": 1.0921922809504174,
+    "Dev": 1.466985203726823,
+    "Eli": 1.291011206420672
+   }
+  },
+  {
+   "day": 31,
+   "ethPrice": 2954.17,
+   "source": "backup",
+   "totalAssets": 811686.262836,
+   "totalDebt": 746686.262836,
+   "utilisation": 0.9199197978626711,
+   "borrowRate": 0.4946992419850164,
+   "supplyRate": 0.4550836266896729,
+   "sharePrice": 1.014607,
+   "healthFactors": {
+    "Bo": 1.3950250520015428,
+    "Cleo": 1.094137297508831,
+    "Dev": 1.46959766544778,
+    "Eli": 1.2933102871076299
+   }
+  },
+  {
+   "day": 32,
+   "ethPrice": 2966.4,
+   "source": "backup",
+   "totalAssets": 812696.167229,
+   "totalDebt": 747696.167229,
+   "utilisation": 0.9200193102649585,
+   "borrowRate": 0.4950724134935946,
+   "supplyRate": 0.4554761803935853,
+   "sharePrice": 1.01587,
+   "healthFactors": {
+    "Bo": 1.398908286665599,
+    "Cleo": 1.097182971760289,
+    "Dev": 1.4736884827223375,
+    "Eli": 1.2969103854153925
+   }
+  },
+  {
+   "day": 33,
+   "ethPrice": 2981.34,
+   "source": "primary",
+   "note": "Primary feed is back",
+   "totalAssets": 813706.083311,
+   "totalDebt": 748706.083311,
+   "utilisation": 0.9201185768016965,
+   "borrowRate": 0.49544466300636186,
+   "supplyRate": 0.4558678382094098,
+   "sharePrice": 1.017132,
+   "healthFactors": {
+    "Bo": 1.4040572936522573,
+    "Cleo": 1.1012214086165022,
+    "Dev": 1.4791127355960338,
+    "Eli": 1.301683965428429
+   }
+  },
+  {
+   "day": 34,
+   "ethPrice": 2998.62,
+   "source": "primary",
+   "totalAssets": 814715.999392,
+   "totalDebt": 749715.999392,
+   "utilisation": 0.9202175972381692,
+   "borrowRate": 0.49581598964313467,
+   "supplyRate": 0.4562585986616704,
+   "sharePrice": 1.018394,
+   "healthFactors": {
+    "Bo": 1.4102929633034738,
+    "Cleo": 1.106112129923283,
+    "Dev": 1.4856817399091793,
+    "Eli": 1.3074649768138806
+   }
+  },
+  {
+   "day": 35,
+   "ethPrice": 3017.82,
+   "source": "primary",
+   "totalAssets": 815725.915473,
+   "totalDebt": 750725.915473,
+   "utilisation": 0.9203163724885342,
+   "borrowRate": 0.4961863968320031,
+   "supplyRate": 0.4566484648105854,
+   "sharePrice": 1.019657,
+   "healthFactors": {
+    "Bo": 1.417413643962295,
+    "Cleo": 1.1116969775053196,
+    "Dev": 1.4931830644609358,
+    "Eli": 1.3140664708413503
+   }
+  },
+  {
+   "day": 36,
+   "ethPrice": 3038.47,
+   "source": "primary",
+   "totalAssets": 816735.831554,
+   "totalDebt": 751735.831554,
+   "utilisation": 0.9204149034623291,
+   "borrowRate": 0.4965558879837342,
+   "supplyRate": 0.4570374397021998,
+   "sharePrice": 1.020919,
+   "healthFactors": {
+    "Bo": 1.4251953150879484,
+    "Cleo": 1.1178002489901762,
+    "Dev": 1.5013807134590174,
+    "Eli": 1.321280760867873
+   }
+  },
+  {
+   "day": 37,
+   "ethPrice": 3060.05,
+   "source": "primary",
+   "totalAssets": 817745.747636,
+   "totalDebt": 752745.747636,
+   "utilisation": 0.9205131910646961,
+   "borrowRate": 0.49692446649261024,
+   "supplyRate": 0.4574255263692343,
+   "sharePrice": 1.022182,
+   "healthFactors": {
+    "Bo": 1.433391737311125,
+    "Cleo": 1.124228815454055,
+    "Dev": 1.5100152845351589,
+    "Eli": 1.328879561452296
+   }
+  },
+  {
+   "day": 38,
+   "ethPrice": 3082.02,
+   "source": "primary",
+   "totalAssets": 818755.663717,
+   "totalDebt": 753755.663717,
+   "utilisation": 0.9206112361960197,
+   "borrowRate": 0.497292135735074,
+   "supplyRate": 0.45781272782962534,
+   "sharePrice": 1.023444,
+   "healthFactors": {
+    "Bo": 1.4417486350921844,
+    "Cleo": 1.1307832450888364,
+    "Dev": 1.5188189095609528,
+    "Eli": 1.3366271369138945
+   }
+  },
+  {
+   "day": 39,
+   "ethPrice": 3103.81,
+   "source": "primary",
+   "totalAssets": 819765.579798,
+   "totalDebt": 754765.579798,
+   "utilisation": 0.920709039752539,
+   "borrowRate": 0.49765889907202143,
+   "supplyRate": 0.4581990470889066,
+   "sharePrice": 1.024706,
+   "healthFactors": {
+    "Bo": 1.4499990787824812,
+    "Cleo": 1.137254181330931,
+    "Dev": 1.5275103898817062,
+    "Eli": 1.344276020125179
+   }
+  },
+  {
+   "day": 40,
+   "ethPrice": 3124.9,
+   "source": "primary",
+   "totalAssets": 820775.495879,
+   "totalDebt": 755775.495879,
+   "utilisation": 0.9208066026259848,
+   "borrowRate": 0.4980247598474431,
+   "supplyRate": 0.45858448713874606,
+   "sharePrice": 1.025969,
+   "healthFactors": {
+    "Bo": 1.4579008926696786,
+    "Cleo": 1.1434516824263774,
+    "Dev": 1.5358346040060549,
+    "Eli": 1.3516016930040922
+   }
+  },
+  {
+   "day": 41,
+   "ethPrice": 3144.74,
+   "source": "primary",
+   "totalAssets": 821785.411961,
+   "totalDebt": 756785.411961,
+   "utilisation": 0.9209039257038008,
+   "borrowRate": 0.49838972138925264,
+   "supplyRate": 0.45896905095778623,
+   "sharePrice": 1.027231,
+   "healthFactors": {
+    "Bo": 1.465199216131797,
+    "Cleo": 1.149175857703985,
+    "Dev": 1.543523067454428,
+    "Eli": 1.3583678774538974
+   }
+  },
+  {
+   "day": 42,
+   "ethPrice": 3162.84,
+   "source": "primary",
+   "totalAssets": 822795.328042,
+   "totalDebt": 757795.328042,
+   "utilisation": 0.9210010098687847,
+   "borrowRate": 0.4987537870079427,
+   "supplyRate": 0.45935274151019595,
+   "sharePrice": 1.028494,
+   "healthFactors": {
+    "Bo": 1.4716684651421643,
+    "Cleo": 1.1542497785019907,
+    "Dev": 1.5503381373554774,
+    "Eli": 1.364365437343394
+   }
+  },
+  {
+   "day": 43,
+   "ethPrice": 3178.75,
+   "source": "primary",
+   "totalAssets": 823805.244123,
+   "totalDebt": 758805.244123,
+   "utilisation": 0.9210978559996942,
+   "borrowRate": 0.49911695999885336,
+   "supplyRate": 0.45973556174802893,
+   "sharePrice": 1.029756,
+   "healthFactors": {
+    "Bo": 1.4771028438358917,
+    "Cleo": 1.158512036311785,
+    "Dev": 1.5560630167978036,
+    "Eli": 1.3694035818988062
+   }
+  },
+  {
+   "day": 44,
+   "ethPrice": 3192.1,
+   "source": "refused",
+   "note": "The two ether feeds disagree by 5%",
+   "totalAssets": 824815.19527,
+   "totalDebt": 749815.19527,
+   "utilisation": 0.9090705403706232,
+   "borrowRate": 0.454014526389837,
+   "supplyRate": 0.41273123084132174,
+   "sharePrice": 1.031018,
+   "healthFactors": {
+    "Bo": null,
+    "Cleo": null,
+    "Dev": null,
+    "Eli": null
+   }
+  },
+  {
+   "day": 45,
+   "ethPrice": 3202.56,
+   "source": "primary",
+   "totalAssets": 825747.904341,
+   "totalDebt": 750747.904341,
+   "utilisation": 0.9091732481478656,
+   "borrowRate": 0.4543996805544961,
+   "supplyRate": 0.41312803352708377,
+   "sharePrice": 1.032184,
+   "healthFactors": {
+    "Bo": 1.559740032626648,
+    "Cleo": 1.1641901214640082,
+    "Dev": 1.563689574001353,
+    "Eli": 1.3761152861412447
+   }
+  },
+  {
+   "day": 46,
+   "ethPrice": 3209.9,
+   "source": "primary",
+   "totalAssets": 826680.613413,
+   "totalDebt": 751680.613413,
+   "utilisation": 0.9092757241634614,
+   "borrowRate": 0.45478396561298,
+   "supplyRate": 0.4135240196706731,
+   "sharePrice": 1.03335,
+   "healthFactors": {
+    "Bo": 1.5613750160275717,
+    "Cleo": 1.1654104732454509,
+    "Dev": 1.5653286974709835,
+    "Eli": 1.3775577865589566
+   }
+  },
+  {
+   "day": 47,
+   "ethPrice": 3213.97,
+   "source": "primary",
+   "totalAssets": 827613.322485,
+   "totalDebt": 752613.322485,
+   "utilisation": 0.9093779692008772,
+   "borrowRate": 0.4551673845032896,
+   "supplyRate": 0.41391919176607633,
+   "sharePrice": 1.034516,
+   "healthFactors": {
+    "Bo": 1.5614173090634091,
+    "Cleo": 1.1654420407672699,
+    "Dev": 1.5653710975980102,
+    "Eli": 1.37759510052788
+   }
+  },
+  {
+   "day": 48,
+   "ethPrice": 3214.72,
+   "source": "primary",
+   "totalAssets": 828546.031556,
+   "totalDebt": 753546.031556,
+   "utilisation": 0.9094799840400528,
+   "borrowRate": 0.4555499401501982,
+   "supplyRate": 0.41431355229724925,
+   "sharePrice": 1.035682,
+   "healthFactors": {
+    "Bo": 1.5598485648059537,
+    "Cleo": 1.164271129893571,
+    "Dev": 1.563798380996522,
+    "Eli": 1.3762110410631165
+   }
+  },
+  {
+   "day": 49,
+   "ethPrice": 3212.18,
+   "source": "primary",
+   "totalAssets": 829478.740628,
+   "totalDebt": 754478.740628,
+   "utilisation": 0.9095817694577473,
+   "borrowRate": 0.4559316354665521,
+   "supplyRate": 0.41470710373943104,
+   "sharePrice": 1.036848,
+   "healthFactors": {
+    "Bo": 1.5566892967164516,
+    "Cleo": 1.1619130518607634,
+    "Dev": 1.5606311130715338,
+    "Eli": 1.373423706621466
+   }
+  },
+  {
+   "day": 50,
+   "ethPrice": 3206.48,
+   "source": "primary",
+   "totalAssets": 1030411.471289,
+   "totalDebt": 755411.471289,
+   "utilisation": 0.7331163252132792,
+   "borrowRate": 0.04165581626066396,
+   "supplyRate": 0.03053855894077752,
+   "sharePrice": 1.038014,
+   "healthFactors": {
+    "Bo": 1.5520082748290875,
+    "Cleo": 1.1584191366453336,
+    "Dev": 1.5559382380006506,
+    "Eli": 1.3692937710969841
+   }
+  },
+  {
+   "day": 51,
+   "ethPrice": 3197.82,
+   "source": "primary",
+   "totalAssets": 1030497.686013,
+   "totalDebt": 755497.686013,
+   "utilisation": 0.7331386535529486,
+   "borrowRate": 0.04165693267764743,
+   "supplyRate": 0.030540307534436262,
+   "sharePrice": 1.038101,
+   "healthFactors": {
+    "Bo": 1.5476400091353542,
+    "Cleo": 1.1551586626763173,
+    "Dev": 1.5515589110739207,
+    "Eli": 1.3654397716631268
+   }
+  },
+  {
+   "day": 52,
+   "ethPrice": 3186.51,
+   "source": "primary",
+   "totalAssets": 1030583.900736,
+   "totalDebt": 755583.900736,
+   "utilisation": 0.7331609781565513,
+   "borrowRate": 0.041658048907827566,
+   "supplyRate": 0.030542055885356315,
+   "sharePrice": 1.038188,
+   "healthFactors": {
+    "Bo": 1.541990373554464,
+    "Cleo": 1.1509417740976955,
+    "Dev": 1.5458949696017852,
+    "Eli": 1.3604552551915439
+   }
+  },
+  {
+   "day": 53,
+   "ethPrice": 3172.91,
+   "source": "primary",
+   "totalAssets": 1030670.11546,
+   "totalDebt": 755670.11546,
+   "utilisation": 0.7331832990255429,
+   "borrowRate": 0.041659164951277146,
+   "supplyRate": 0.030543803993626648,
+   "sharePrice": 1.038274,
+   "healthFactors": {
+    "Bo": 1.535233995100964,
+    "Cleo": 1.1458988125181517,
+    "Dev": 1.539121482785698,
+    "Eli": 1.3544942902394708
+   }
+  },
+  {
+   "day": 54,
+   "ethPrice": 3157.45,
+   "source": "primary",
+   "totalAssets": 1030756.330183,
+   "totalDebt": 755756.330183,
+   "utilisation": 0.7332056161603425,
+   "borrowRate": 0.041660280808017126,
+   "supplyRate": 0.03054555185925509,
+   "sharePrice": 1.038361,
+   "healthFactors": {
+    "Bo": 1.527579287215755,
+    "Cleo": 1.1401853377644633,
+    "Dev": 1.5314473918067562,
+    "Eli": 1.3477407541940754
+   }
+  },
+  {
+   "day": 55,
+   "ethPrice": 2990,
+   "source": "primary",
+   "totalAssets": 1030842.544907,
+   "totalDebt": 755842.544907,
+   "utilisation": 0.7332279295624049,
+   "borrowRate": 0.04166139647812024,
+   "supplyRate": 0.03054729948233057,
+   "sharePrice": 1.038448,
+   "healthFactors": {
+    "Bo": 1.4464017114992491,
+    "Cleo": 1.0795943868670301,
+    "Dev": 1.4500642599154354,
+    "Eli": 1.276120035036983
+   }
+  },
+  {
+   "day": 56,
+   "ethPrice": 2870,
+   "source": "primary",
+   "totalAssets": 1030928.75963,
+   "totalDebt": 755928.75963,
+   "utilisation": 0.7332502392321488,
+   "borrowRate": 0.041662511961607446,
+   "supplyRate": 0.03054904686286092,
+   "sharePrice": 1.038535,
+   "healthFactors": {
+    "Bo": 1.3881938009952142,
+    "Cleo": 1.0361479964507312,
+    "Dev": 1.3917089565465637,
+    "Eli": 1.2247648131775593
+   }
+  },
+  {
+   "day": 57,
+   "ethPrice": 2750,
+   "source": "primary",
+   "totalAssets": 1031014.976349,
+   "totalDebt": 667368.88039,
+   "utilisation": 0.6472931001965336,
+   "borrowRate": 0.03736465500982668,
+   "supplyRate": 0.024185883379084654,
+   "sharePrice": 1.038622,
+   "healthFactors": {
+    "Bo": 1.3299991628518761,
+    "Cleo": 1.1454230250620052,
+    "Dev": 1.3333669591510307,
+    "Eli": 1.173421301154822
+   }
+  },
+  {
+   "day": 58,
+   "ethPrice": 2630,
+   "source": "primary",
+   "totalAssets": 1031083.296551,
+   "totalDebt": 667437.200592,
+   "utilisation": 0.6473164707687483,
+   "borrowRate": 0.03736582353843741,
+   "supplyRate": 0.024187513020269127,
+   "sharePrice": 1.038691,
+   "healthFactors": {
+    "Bo": 1.2718326350923759,
+    "Cleo": 1.095328797905952,
+    "Dev": 1.2750531433203856,
+    "Eli": 1.1221025901401205
+   }
+  },
+  {
+   "day": 59,
+   "ethPrice": 2510,
+   "source": "primary",
+   "totalAssets": 1031151.616754,
+   "totalDebt": 667505.520795,
+   "utilisation": 0.6473398382444137,
+   "borrowRate": 0.03736699191222068,
+   "supplyRate": 0.02418914250013725,
+   "sharePrice": 1.038759,
+   "healthFactors": {
+    "Bo": 1.2136780141976944,
+    "Cleo": 1.0452448251901143,
+    "Dev": 1.2167512645044898,
+    "Eli": 1.0707943842252354
+   }
+  },
+  {
+   "day": 60,
+   "ethPrice": 2390,
+   "source": "primary",
+   "totalAssets": 1031219.938538,
+   "totalDebt": 623237.182114,
+   "utilisation": 0.6043688245570458,
+   "borrowRate": 0.03521844122785229,
+   "supplyRate": 0.021284927927608485,
+   "sharePrice": 1.038828,
+   "healthFactors": {
+    "Bo": 1.1555352937769108,
+    "Cleo": 1.1503422027927233,
+    "Dev": 1.1584613162892956,
+    "Eli": 1.019496677763455
+   }
+  },
+  {
+   "day": 61,
+   "ethPrice": 2270,
+   "source": "primary",
+   "totalAssets": 1031280.077476,
+   "totalDebt": 482626.105114,
+   "utilisation": 0.467987422287067,
+   "borrowRate": 0.02839937111435335,
+   "supplyRate": 0.013290548482380014,
+   "sharePrice": 1.038889,
+   "healthFactors": {
+    "Bo": 1.0974108912265226,
+    "Cleo": 1.0924790171183754,
+    "Dev": 1.1001897323307268,
+    "Eli": 1.0964302653000615
+   }
+  },
+  {
+   "day": 62,
+   "ethPrice": 2150,
+   "source": "primary",
+   "note": "Ether has fallen about 30% in a week",
+   "totalAssets": 1031317.630226,
+   "totalDebt": 482663.657864,
+   "utilisation": 0.46800679414181107,
+   "borrowRate": 0.028400339707090553,
+   "supplyRate": 0.01329155193885383,
+   "sharePrice": 1.038927,
+   "healthFactors": {
+    "Bo": 1.0393171122473102,
+    "Cleo": 1.034646317377858,
+    "Dev": 1.0419488494938054,
+    "Eli": 1.0383883978418633
+   }
+  },
+  {
+   "day": 63,
+   "ethPrice": 2152.02,
+   "source": "primary",
+   "totalAssets": 1031355.182976,
+   "totalDebt": 482701.210614,
+   "utilisation": 0.468026164585855,
+   "borrowRate": 0.02840130822929275,
+   "supplyRate": 0.013292555359776567,
+   "sharePrice": 1.038965,
+   "healthFactors": {
+    "Bo": 1.04021265511549,
+    "Cleo": 1.0355378355829865,
+    "Dev": 1.042846660031408,
+    "Eli": 1.0392831404647058
+   }
+  },
+  {
+   "day": 64,
+   "ethPrice": 2172.89,
+   "source": "primary",
+   "totalAssets": 1031392.735726,
+   "totalDebt": 482738.763364,
+   "utilisation": 0.468045533619353,
+   "borrowRate": 0.02840227668096765,
+   "supplyRate": 0.01329355874514801,
+   "sharePrice": 1.039002,
+   "healthFactors": {
+    "Bo": 1.0502187933218796,
+    "Cleo": 1.0454990052011832,
+    "Dev": 1.052878135578393,
+    "Eli": 1.0492803373748893
+   }
+  },
+  {
+   "day": 65,
+   "ethPrice": 2193.21,
+   "source": "primary",
+   "totalAssets": 1031430.288477,
+   "totalDebt": 482776.316115,
+   "utilisation": 0.4680649012429748,
+   "borrowRate": 0.028403245062148738,
+   "supplyRate": 0.01329456209499466,
+   "sharePrice": 1.03904,
+   "healthFactors": {
+    "Bo": 1.0599575650966988,
+    "Cleo": 1.055194009959174,
+    "Dev": 1.062641567663437,
+    "Eli": 1.0590104067596846
+   }
+  },
+  {
+   "day": 66,
+   "ethPrice": 2212.52,
+   "source": "primary",
+   "totalAssets": 1031467.841227,
+   "totalDebt": 482813.868865,
+   "utilisation": 0.4680842674558429,
+   "borrowRate": 0.028404213372792145,
+   "supplyRate": 0.013295565409262869,
+   "sharePrice": 1.039078,
+   "healthFactors": {
+    "Bo": 1.0692067364807212,
+    "Cleo": 1.0644016146446982,
+    "Dev": 1.0719141596070212,
+    "Eli": 1.0682513132643527
+   }
+  },
+  {
+   "day": 67,
+   "ethPrice": 2230.42,
+   "source": "primary",
+   "totalAssets": 1031505.393977,
+   "totalDebt": 482851.421615,
+   "utilisation": 0.4681036322586272,
+   "borrowRate": 0.02840518161293136,
+   "supplyRate": 0.01329656868797914,
+   "sharePrice": 1.039116,
+   "healthFactors": {
+    "Bo": 1.0777731355857112,
+    "Cleo": 1.0729295154926084,
+    "Dev": 1.0805022503752253,
+    "Eli": 1.0768100575896333
+   }
+  },
+  {
+   "day": 68,
+   "ethPrice": 2246.55,
+   "source": "primary",
+   "totalAssets": 1031542.946727,
+   "totalDebt": 482888.974365,
+   "utilisation": 0.4681229956514817,
+   "borrowRate": 0.028406149782574084,
+   "supplyRate": 0.013297571931143264,
+   "sharePrice": 1.039154,
+   "healthFactors": {
+    "Bo": 1.0854829777069097,
+    "Cleo": 1.0806047088336395,
+    "Dev": 1.088231615192895,
+    "Eli": 1.0845130103421157
+   }
+  },
+  {
+   "day": 69,
+   "ethPrice": 2260.62,
+   "source": "primary",
+   "totalAssets": 1031580.499477,
+   "totalDebt": 482926.527115,
+   "utilisation": 0.46814235763456025,
+   "borrowRate": 0.028407117881728013,
+   "supplyRate": 0.013298575138755025,
+   "sharePrice": 1.039191,
+   "healthFactors": {
+    "Bo": 1.092196352011985,
+    "Cleo": 1.087287912560157,
+    "Dev": 1.0949619889702735,
+    "Eli": 1.0912203856958311
+   }
+  },
+  {
+   "day": 70,
+   "ethPrice": 2272.44,
+   "source": "primary",
+   "totalAssets": 1031618.052227,
+   "totalDebt": 482964.079865,
+   "utilisation": 0.4681617182080169,
+   "borrowRate": 0.028408085910400845,
+   "supplyRate": 0.013299578310814212,
+   "sharePrice": 1.039229,
+   "healthFactors": {
+    "Bo": 1.0978217014448117,
+    "Cleo": 1.0928879811067846,
+    "Dev": 1.1006015827903313,
+    "Eli": 1.0968407084237917
+   }
+  },
+  {
+   "day": 71,
+   "ethPrice": 2281.88,
+   "source": "primary",
+   "totalAssets": 1031655.604977,
+   "totalDebt": 483001.632615,
+   "utilisation": 0.46818107737200554,
+   "borrowRate": 0.028409053868600275,
+   "supplyRate": 0.013300581447320619,
+   "sharePrice": 1.039267,
+   "healthFactors": {
+    "Bo": 1.1022964813206184,
+    "Cleo": 1.0973426508763435,
+    "Dev": 1.1050876936216538,
+    "Eli": 1.101311489719997
+   }
+  },
+  {
+   "day": 72,
+   "ethPrice": 2288.94,
+   "source": "primary",
+   "totalAssets": 1031693.157727,
+   "totalDebt": 483039.185365,
+   "utilisation": 0.4682004351266801,
+   "borrowRate": 0.028410021756334003,
+   "supplyRate": 0.013301584548274029,
+   "sharePrice": 1.039305,
+   "healthFactors": {
+    "Bo": 1.1056209599954838,
+    "Cleo": 1.100652189007879,
+    "Dev": 1.1084205904664928,
+    "Eli": 1.1046329977052747
+   }
+  },
+  {
+   "day": 73,
+   "ethPrice": 2293.69,
+   "source": "primary",
+   "totalAssets": 1031730.710477,
+   "totalDebt": 483076.738115,
+   "utilisation": 0.4682197914721945,
+   "borrowRate": 0.028410989573609723,
+   "supplyRate": 0.013302587613674236,
+   "sharePrice": 1.039343,
+   "healthFactors": {
+    "Bo": 1.10782921502184,
+    "Cleo": 1.1028505199114136,
+    "Dev": 1.110634437195618,
+    "Eli": 1.1068392794708501
+   }
+  },
+  {
+   "day": 74,
+   "ethPrice": 2296.3,
+   "source": "primary",
+   "totalAssets": 1031768.263227,
+   "totalDebt": 483114.290865,
+   "utilisation": 0.46823914640870257,
+   "borrowRate": 0.028411957320435128,
+   "supplyRate": 0.01330359064352103,
+   "sharePrice": 1.039381,
+   "healthFactors": {
+    "Bo": 1.1090036086027155,
+    "Cleo": 1.1040196356460232,
+    "Dev": 1.1118118045455418,
+    "Eli": 1.1080126236381285
+   }
+  },
+  {
+   "day": 75,
+   "ethPrice": 2297.02,
+   "source": "primary",
+   "totalAssets": 931805.816412,
+   "totalDebt": 483151.84405,
+   "utilisation": 0.5185112987493666,
+   "borrowRate": 0.03092556493746833,
+   "supplyRate": 0.01603525484028458,
+   "sharePrice": 1.039418,
+   "healthFactors": {
+    "Bo": 1.1092651095255186,
+    "Cleo": 1.10427996137744,
+    "Dev": 1.112073967632599,
+    "Eli": 1.1082738908896617
+   }
+  },
+  {
+   "day": 76,
+   "ethPrice": 2296.18,
+   "source": "primary",
+   "totalAssets": 931846.754118,
+   "totalDebt": 483192.781756,
+   "utilisation": 0.5185324514150887,
+   "borrowRate": 0.030926622570754438,
+   "supplyRate": 0.016036457415602515,
+   "sharePrice": 1.039464,
+   "healthFactors": {
+    "Bo": 1.108765514760997,
+    "Cleo": 1.1037826118247218,
+    "Dev": 1.1115731078111022,
+    "Eli": 1.1077747425519147
+   }
+  },
+  {
+   "day": 77,
+   "ethPrice": 2294.19,
+   "source": "primary",
+   "totalAssets": 931887.691823,
+   "totalDebt": 483233.719461,
+   "utilisation": 0.5185536022218266,
+   "borrowRate": 0.030927680111091326,
+   "supplyRate": 0.016037659929970745,
+   "sharePrice": 1.03951,
+   "healthFactors": {
+    "Bo": 1.1077107466406564,
+    "Cleo": 1.1027325839455462,
+    "Dev": 1.1105156688241153,
+    "Eli": 1.1067209169509202
+   }
+  },
+  {
+   "day": 78,
+   "ethPrice": 2291.47,
+   "source": "primary",
+   "totalAssets": 931928.629529,
+   "totalDebt": 483274.657167,
+   "utilisation": 0.5185747511708582,
+   "borrowRate": 0.030928737558542908,
+   "supplyRate": 0.01603886238345016,
+   "sharePrice": 1.039555,
+   "healthFactors": {
+    "Bo": 1.10630371895036,
+    "Cleo": 1.1013318795860745,
+    "Dev": 1.109105078293989,
+    "Eli": 1.1053151465604112
+   }
+  },
+  {
+   "day": 79,
+   "ethPrice": 2288.49,
+   "source": "primary",
+   "totalAssets": 931969.567234,
+   "totalDebt": 483315.594872,
+   "utilisation": 0.5185958982613952,
+   "borrowRate": 0.030929794913069762,
+   "supplyRate": 0.016040064775984145,
+   "sharePrice": 1.039601,
+   "healthFactors": {
+    "Bo": 1.1047714142899456,
+    "Cleo": 1.0998064612389058,
+    "Dev": 1.1075688935588122,
+    "Eli": 1.1037842111370981
+   }
+  },
+  {
+   "day": 80,
+   "ethPrice": 2285.73,
+   "source": "primary",
+   "totalAssets": 932010.50494,
+   "totalDebt": 483356.532578,
+   "utilisation": 0.5186170434947158,
+   "borrowRate": 0.03093085217473579,
+   "supplyRate": 0.016041267107633574,
+   "sharePrice": 1.039647,
+   "healthFactors": {
+    "Bo": 1.1033455654660795,
+    "Cleo": 1.098387020329908,
+    "Dev": 1.1061394342254591,
+    "Eli": 1.1023596364233863
+   }
+  },
+  {
+   "day": 81,
+   "ethPrice": 2283.65,
+   "source": "primary",
+   "totalAssets": 932051.442646,
+   "totalDebt": 483397.470284,
+   "utilisation": 0.518638186870548,
+   "borrowRate": 0.0309319093435274,
+   "supplyRate": 0.016042469378371213,
+   "sharePrice": 1.039692,
+   "healthFactors": {
+    "Bo": 1.1022481733962382,
+    "Cleo": 1.0972945600574677,
+    "Dev": 1.1050392633686628,
+    "Eli": 1.1012632249608671
+   }
+  },
+  {
+   "day": 82,
+   "ethPrice": 2282.71,
+   "source": "primary",
+   "totalAssets": 932092.380351,
+   "totalDebt": 483438.407989,
+   "utilisation": 0.5186593283886202,
+   "borrowRate": 0.03093296641943101,
+   "supplyRate": 0.016043671588169828,
+   "sharePrice": 1.039738,
+   "healthFactors": {
+    "Bo": 1.1017011638014877,
+    "Cleo": 1.0967500087616195,
+    "Dev": 1.104490868642906,
+    "Eli": 1.100716704169726
+   }
+  },
+  {
+   "day": 83,
+   "ethPrice": 2283.3,
+   "source": "primary",
+   "totalAssets": 932133.318057,
+   "totalDebt": 483479.345695,
+   "utilisation": 0.51868046805021,
+   "borrowRate": 0.0309340234025105,
+   "supplyRate": 0.016044873737090293,
+   "sharePrice": 1.039784,
+   "healthFactors": {
+    "Bo": 1.1018926060959264,
+    "Cleo": 1.0969405907031362,
+    "Dev": 1.1046827957100358,
+    "Eli": 1.1009079753931104
+   }
+  },
+  {
+   "day": 84,
+   "ethPrice": 2285.75,
+   "source": "primary",
+   "totalAssets": 932174.255762,
+   "totalDebt": 483520.2834,
+   "utilisation": 0.5187016058545292,
+   "borrowRate": 0.030935080292726458,
+   "supplyRate": 0.01604607582507601,
+   "sharePrice": 1.039829,
+   "healthFactors": {
+    "Bo": 1.1029815531879643,
+    "Cleo": 1.098024643966086,
+    "Dev": 1.105774500206669,
+    "Eli": 1.1019959494205267
+   }
+  },
+  {
+   "day": 85,
+   "ethPrice": 2290.32,
+   "source": "primary",
+   "totalAssets": 932215.193468,
+   "totalDebt": 483561.221106,
+   "utilisation": 0.5187227418028552,
+   "borrowRate": 0.030936137090142757,
+   "supplyRate": 0.01604727785218785,
+   "sharePrice": 1.039875,
+   "healthFactors": {
+    "Bo": 1.1050932287024544,
+    "Cleo": 1.100126829383107,
+    "Dev": 1.1078915228686121,
+    "Eli": 1.1041057379793255
+   }
+  },
+  {
+   "day": 86,
+   "ethPrice": 2297.19,
+   "source": "primary",
+   "totalAssets": 932256.131173,
+   "totalDebt": 483602.158811,
+   "utilisation": 0.5187438758943997,
+   "borrowRate": 0.03093719379471999,
+   "supplyRate": 0.01604847981836922,
+   "sharePrice": 1.039921,
+   "healthFactors": {
+    "Bo": 1.1083142166472821,
+    "Cleo": 1.103333341894387,
+    "Dev": 1.1111206669276674,
+    "Eli": 1.1073238477153866
+   }
+  },
+  {
+   "day": 87,
+   "ethPrice": 2306.44,
+   "source": "primary",
+   "totalAssets": 932297.068879,
+   "totalDebt": 483643.096517,
+   "utilisation": 0.5187650081304402,
+   "borrowRate": 0.030938250406522008,
+   "supplyRate": 0.016049681723680983,
+   "sharePrice": 1.039966,
+   "healthFactors": {
+    "Bo": 1.1126828292794113,
+    "Cleo": 1.107682321553088,
+    "Dev": 1.115500341676672,
+    "Eli": 1.111688556634867
+   }
+  },
+  {
+   "day": 88,
+   "ethPrice": 2318.07,
+   "source": "primary",
+   "totalAssets": 932338.006585,
+   "totalDebt": 483684.034223,
+   "utilisation": 0.5187861385107045,
+   "borrowRate": 0.030939306925535228,
+   "supplyRate": 0.01605088356809592,
+   "sharePrice": 1.040012,
+   "healthFactors": {
+    "Bo": 1.1181987752033127,
+    "Cleo": 1.1131734782732665,
+    "Dev": 1.1210302549597915,
+    "Eli": 1.1171995736104523
+   }
+  },
+  {
+   "day": 89,
+   "ethPrice": 2331.97,
+   "source": "primary",
+   "totalAssets": 932378.94429,
+   "totalDebt": 483724.971928,
+   "utilisation": 0.5188072670349213,
+   "borrowRate": 0.03094036335174606,
+   "supplyRate": 0.01605208535158681,
+   "sharePrice": 1.040058,
+   "healthFactors": {
+    "Bo": 1.124808705425134,
+    "Cleo": 1.119753702791602,
+    "Dev": 1.1276569227051392,
+    "Eli": 1.1238035973199505
+   }
+  },
+  {
+   "day": 90,
+   "ethPrice": 2347.94,
+   "source": "primary",
+   "totalAssets": 932419.881996,
+   "totalDebt": 483765.909634,
+   "utilisation": 0.5188283937043668,
+   "borrowRate": 0.030941419685218345,
+   "supplyRate": 0.01605328707421451,
+   "sharePrice": 1.040103,
+   "healthFactors": {
+    "Bo": 1.1324158818398027,
+    "Cleo": 1.1273266918039704,
+    "Dev": 1.1352833618608427,
+    "Eli": 1.1314039761096775
+   }
+  },
+  {
+   "day": 91,
+   "ethPrice": 2365.71,
+   "source": "primary",
+   "totalAssets": 932460.819701,
+   "totalDebt": 483806.847339,
+   "utilisation": 0.5188495185182537,
+   "borrowRate": 0.030942475925912684,
+   "supplyRate": 0.01605448873592245,
+   "sharePrice": 1.040149,
+   "healthFactors": {
+    "Bo": 1.1408898408094932,
+    "Cleo": 1.1357625679641299,
+    "Dev": 1.1437787784089577,
+    "Eli": 1.1398703629056903
+   }
+  },
+  {
+   "day": 92,
+   "ethPrice": 2384.93,
+   "source": "primary",
+   "totalAssets": 932501.757407,
+   "totalDebt": 483847.785045,
+   "utilisation": 0.518870641477858,
+   "borrowRate": 0.030943532073892898,
+   "supplyRate": 0.01605569033677148,
+   "sharePrice": 1.040195,
+   "healthFactors": {
+    "Bo": 1.1500615852282965,
+    "Cleo": 1.1448930936303,
+    "Dev": 1.1529737473355706,
+    "Eli": 1.1490339116227122
+   }
+  },
+  {
+   "day": 93,
+   "ethPrice": 2405.18,
+   "source": "primary",
+   "totalAssets": 932542.695113,
+   "totalDebt": 483888.722751,
+   "utilisation": 0.518891762582908,
+   "borrowRate": 0.0309445881291454,
+   "supplyRate": 0.01605689187673439,
+   "sharePrice": 1.04024,
+   "healthFactors": {
+    "Bo": 1.1597284226168854,
+    "Cleo": 1.154516487294699,
+    "Dev": 1.1626650628845254,
+    "Eli": 1.1586921109036357
+   }
+  },
+  {
+   "day": 94,
+   "ethPrice": 2426.03,
+   "source": "primary",
+   "totalAssets": 932583.632818,
+   "totalDebt": 483929.660456,
+   "utilisation": 0.5189128818331322,
+   "borrowRate": 0.03094564409165661,
+   "supplyRate": 0.01605809335578397,
+   "sharePrice": 1.040286,
+   "healthFactors": {
+    "Bo": 1.1696829077015214,
+    "Cleo": 1.1644262359319701,
+    "Dev": 1.172644754510897,
+    "Eli": 1.1686377008463684
+   }
+  },
+  {
+   "day": 95,
+   "ethPrice": 2446.99,
+   "source": "primary",
+   "totalAssets": 932624.570524,
+   "totalDebt": 483970.598162,
+   "utilisation": 0.5189339992298064,
+   "borrowRate": 0.030946699961490323,
+   "supplyRate": 0.01605929477398107,
+   "sharePrice": 1.040332,
+   "healthFactors": {
+    "Bo": 1.1796887395057536,
+    "Cleo": 1.1743871005110806,
+    "Dev": 1.1826759228700106,
+    "Eli": 1.1786345916237977
+   }
+  },
+  {
+   "day": 96,
+   "ethPrice": 2467.6,
+   "source": "primary",
+   "totalAssets": 932665.508229,
+   "totalDebt": 484011.535867,
+   "utilisation": 0.5189551147721433,
+   "borrowRate": 0.030947755738607162,
+   "supplyRate": 0.01606049613126913,
+   "sharePrice": 1.040377,
+   "healthFactors": {
+    "Bo": 1.1895241587297298,
+    "Cleo": 1.1841783183874177,
+    "Dev": 1.1925362471335834,
+    "Eli": 1.188461222098446
+   }
+  },
+  {
+   "day": 97,
+   "ethPrice": 2487.38,
+   "source": "primary",
+   "totalAssets": 932706.445935,
+   "totalDebt": 484052.473573,
+   "utilisation": 0.5189762284614182,
+   "borrowRate": 0.03094881142307091,
+   "supplyRate": 0.016061697427709,
+   "sharePrice": 1.040423,
+   "healthFactors": {
+    "Bo": 1.1989578407599573,
+    "Cleo": 1.1935696045172042,
+    "Dev": 1.201993816944838,
+    "Eli": 1.1978864743641884
+   }
+  },
+  {
+   "day": 98,
+   "ethPrice": 2505.92,
+   "source": "primary",
+   "totalAssets": 932747.38364,
+   "totalDebt": 484093.411278,
+   "utilisation": 0.518997340296844,
+   "borrowRate": 0.0309498670148422,
+   "supplyRate": 0.016062898663244125,
+   "sharePrice": 1.040469,
+   "healthFactors": {
+    "Bo": 1.2077922775229657,
+    "Cleo": 1.2023643384209264,
+    "Dev": 1.21085062408035,
+    "Eli": 1.2067130168456444
+   }
+  },
+  {
+   "day": 99,
+   "ethPrice": 2522.82,
+   "source": "primary",
+   "totalAssets": 932788.321346,
+   "totalDebt": 484134.348984,
+   "utilisation": 0.519018450279696,
+   "borrowRate": 0.0309509225139848,
+   "supplyRate": 0.016064099837935344,
+   "sharePrice": 1.040514,
+   "healthFactors": {
+    "Bo": 1.2158348470976572,
+    "Cleo": 1.210370763893508,
+    "Dev": 1.2189135588900721,
+    "Eli": 1.2147483997280326
+   }
+  },
+  {
+   "day": 100,
+   "ethPrice": 2537.78,
+   "source": "primary",
+   "totalAssets": 932829.259052,
+   "totalDebt": 484175.28669,
+   "utilisation": 0.5190395584097024,
+   "borrowRate": 0.03095197792048512,
+   "supplyRate": 0.016065300951755457,
+   "sharePrice": 1.04056,
+   "healthFactors": {
+    "Bo": 1.222941182117696,
+    "Cleo": 1.2174451623431146,
+    "Dev": 1.2260378884191605,
+    "Eli": 1.2218483846575008
+   }
+  },
+  {
+   "day": 101,
+   "ethPrice": 2550.55,
+   "source": "primary",
+   "totalAssets": 932870.196757,
+   "totalDebt": 484216.224395,
+   "utilisation": 0.5190606646865917,
+   "borrowRate": 0.030953033234329585,
+   "supplyRate": 0.016066502004677276,
+   "sharePrice": 1.040606,
+   "healthFactors": {
+    "Bo": 1.2289910567058773,
+    "Cleo": 1.2234678481996168,
+    "Dev": 1.2321030823815384,
+    "Eli": 1.2278928531884532
+   }
+  },
+  {
+   "day": 102,
+   "ethPrice": 2560.99,
+   "source": "primary",
+   "totalAssets": 932911.134463,
+   "totalDebt": 484257.162101,
+   "utilisation": 0.5190817691116388,
+   "borrowRate": 0.03095408845558194,
+   "supplyRate": 0.016067702996761628,
+   "sharePrice": 1.040651,
+   "healthFactors": {
+    "Bo": 1.233917285026678,
+    "Cleo": 1.2283719375397117,
+    "Dev": 1.2370417847903667,
+    "Eli": 1.232814679530118
+   }
+  },
+  {
+   "day": 103,
+   "ethPrice": 2569.03,
+   "source": "primary",
+   "totalAssets": 932952.072168,
+   "totalDebt": 484298.099806,
+   "utilisation": 0.5191028716840566,
+   "borrowRate": 0.03095514358420283,
+   "supplyRate": 0.01606890392795199,
+   "sharePrice": 1.040697,
+   "healthFactors": {
+    "Bo": 1.2376864279934547,
+    "Cleo": 1.2321241416104622,
+    "Dev": 1.2408204718975944,
+    "Eli": 1.2365804544589594
+   }
+  },
+  {
+   "day": 104,
+   "ethPrice": 2574.73,
+   "source": "primary",
+   "totalAssets": 932993.009874,
+   "totalDebt": 484339.037512,
+   "utilisation": 0.5191239724051198,
+   "borrowRate": 0.030956198620255986,
+   "supplyRate": 0.016070104798309174,
+   "sharePrice": 1.040743,
+   "healthFactors": {
+    "Bo": 1.2403276828765002,
+    "Cleo": 1.2347535264391867,
+    "Dev": 1.2434684149187616,
+    "Eli": 1.2392193491638388
+   }
+  },
+  {
+   "day": 105,
+   "ethPrice": 2578.2,
+   "source": "primary",
+   "totalAssets": 933033.94758,
+   "totalDebt": 484379.975218,
+   "utilisation": 0.5191450712745566,
+   "borrowRate": 0.03095725356372783,
+   "supplyRate": 0.016071305607806004,
+   "sharePrice": 1.040788,
+   "healthFactors": {
+    "Bo": 1.2418943215981633,
+    "Cleo": 1.236313124511092,
+    "Dev": 1.2450390206452808,
+    "Eli": 1.2407845879643136
+   }
+  },
+  {
+   "day": 106,
+   "ethPrice": 2579.67,
+   "source": "primary",
+   "totalAssets": 933074.885285,
+   "totalDebt": 484420.912923,
+   "utilisation": 0.5191661682920955,
+   "borrowRate": 0.030958308414604774,
+   "supplyRate": 0.016072506356415297,
+   "sharePrice": 1.040834,
+   "healthFactors": {
+    "Bo": 1.242497396042387,
+    "Cleo": 1.236913488687397,
+    "Dev": 1.245643622189402,
+    "Eli": 1.2413871235192284
+   }
+  },
+  {
+   "day": 107,
+   "ethPrice": 2579.44,
+   "source": "primary",
+   "totalAssets": 933115.822991,
+   "totalDebt": 484461.850629,
+   "utilisation": 0.5191872634590108,
+   "borrowRate": 0.03095936317295054,
+   "supplyRate": 0.016073707044197867,
+   "sharePrice": 1.04088,
+   "healthFactors": {
+    "Bo": 1.2422816331900544,
+    "Cleo": 1.236698695503714,
+    "Dev": 1.2454273129816138,
+    "Eli": 1.2411715534665497
+   }
+  },
+  {
+   "day": 108,
+   "ethPrice": 2577.88,
+   "source": "primary",
+   "totalAssets": 933156.760696,
+   "totalDebt": 484502.788334,
+   "utilisation": 0.5192083567745156,
+   "borrowRate": 0.030960417838725777,
+   "supplyRate": 0.01607490767109721,
+   "sharePrice": 1.040925,
+   "healthFactors": {
+    "Bo": 1.241425420892226,
+    "Cleo": 1.2358463310905121,
+    "Dev": 1.2445689326080478,
+    "Eli": 1.2403161062620702
+   }
+  },
+  {
+   "day": 109,
+   "ethPrice": 2575.4,
+   "source": "primary",
+   "totalAssets": 933197.698402,
+   "totalDebt": 484543.72604,
+   "utilisation": 0.5192294482398838,
+   "borrowRate": 0.030961472411994193,
+   "supplyRate": 0.01607610823717413,
+   "sharePrice": 1.040971,
+   "healthFactors": {
+    "Bo": 1.2401263478206477,
+    "Cleo": 1.234553096191867,
+    "Dev": 1.2432665700453436,
+    "Eli": 1.2390181940159823
+   }
+  },
+  {
+   "day": 110,
+   "ethPrice": 2572.47,
+   "source": "primary",
+   "totalAssets": 933238.636107,
+   "totalDebt": 484584.663745,
+   "utilisation": 0.5192505378543288,
+   "borrowRate": 0.03096252689271644,
+   "supplyRate": 0.01607730874237213,
+   "sharePrice": 1.041017,
+   "healthFactors": {
+    "Bo": 1.2386108250970307,
+    "Cleo": 1.2330443843875092,
+    "Dev": 1.2417472097537798,
+    "Eli": 1.2375040255419993
+   }
+  },
+  {
+   "day": 111,
+   "ethPrice": 2569.56,
+   "source": "primary",
+   "totalAssets": 933279.573813,
+   "totalDebt": 484625.601451,
+   "utilisation": 0.5192716256191243,
+   "borrowRate": 0.030963581280956214,
+   "supplyRate": 0.016078509186752018,
+   "sharePrice": 1.041062,
+   "healthFactors": {
+    "Bo": 1.2371051873407153,
+    "Cleo": 1.23154551309874,
+    "Dev": 1.2402377594475367,
+    "Eli": 1.2359997331935277
+   }
+  },
+  {
+   "day": 112,
+   "ethPrice": 2567.15,
+   "source": "primary",
+   "totalAssets": 933320.511519,
+   "totalDebt": 484666.539157,
+   "utilisation": 0.5192927115339985,
+   "borrowRate": 0.030964635576699925,
+   "supplyRate": 0.01607970957028662,
+   "sharePrice": 1.041108,
+   "healthFactors": {
+    "Bo": 1.2358405067574505,
+    "Cleo": 1.2302865161251002,
+    "Dev": 1.2389698764611148,
+    "Eli": 1.2347361827032708
+   }
+  },
+  {
+   "day": 113,
+   "ethPrice": 2565.68,
+   "source": "primary",
+   "totalAssets": 933361.449224,
+   "totalDebt": 484707.476862,
+   "utilisation": 0.51931379559868,
+   "borrowRate": 0.030965689779933993,
+   "supplyRate": 0.016080909892948775,
+   "sharePrice": 1.041154,
+   "healthFactors": {
+    "Bo": 1.2350285228893354,
+    "Cleo": 1.2294781814023554,
+    "Dev": 1.2381558365115348,
+    "Eli": 1.233924924406816
+   }
+  },
+  {
+   "day": 114,
+   "ethPrice": 2565.59,
+   "source": "primary",
+   "totalAssets": 933402.38693,
+   "totalDebt": 484748.414568,
+   "utilisation": 0.5193348778144419,
+   "borrowRate": 0.030966743890722095,
+   "supplyRate": 0.016082110154799274,
+   "sharePrice": 1.041199,
+   "healthFactors": {
+    "Bo": 1.2348809037516253,
+    "Cleo": 1.2293312256609756,
+    "Dev": 1.2380078435705049,
+    "Eli": 1.2337774371855528
+   }
+  },
+  {
+   "day": 115,
+   "ethPrice": 2567.23,
+   "source": "primary",
+   "totalAssets": 933443.324635,
+   "totalDebt": 484789.352273,
+   "utilisation": 0.519355958180498,
+   "borrowRate": 0.030967797909024895,
+   "supplyRate": 0.016083310355781644,
+   "sharePrice": 1.041245,
+   "healthFactors": {
+    "Bo": 1.2355659303307318,
+    "Cleo": 1.230013173671028,
+    "Dev": 1.2386946047669602,
+    "Eli": 1.2344618516356733
+   }
+  },
+  {
+   "day": 116,
+   "ethPrice": 2570.89,
+   "source": "primary",
+   "totalAssets": 933484.262341,
+   "totalDebt": 484830.289979,
+   "utilisation": 0.5193770366981211,
+   "borrowRate": 0.030968851834906053,
+   "supplyRate": 0.01608451049595667,
+   "sharePrice": 1.041291,
+   "healthFactors": {
+    "Bo": 1.2372229521932014,
+    "Cleo": 1.2316627487206038,
+    "Dev": 1.2403558225006321,
+    "Eli": 1.2361173928122784
+   }
+  },
+  {
+   "day": 117,
+   "ethPrice": 2576.79,
+   "source": "primary",
+   "totalAssets": 933525.200047,
+   "totalDebt": 484871.227685,
+   "utilisation": 0.5193981133670396,
+   "borrowRate": 0.030969905668351977,
+   "supplyRate": 0.016085710575297202,
+   "sharePrice": 1.041336,
+   "healthFactors": {
+    "Bo": 1.2399575876749096,
+    "Cleo": 1.2343850944862529,
+    "Dev": 1.2430973825768823,
+    "Eli": 1.2388495846726606
+   }
+  },
+  {
+   "day": 118,
+   "ethPrice": 2585.04,
+   "source": "primary",
+   "totalAssets": 933566.137752,
+   "totalDebt": 484912.16539,
+   "utilisation": 0.519419188186982,
+   "borrowRate": 0.030970959409349096,
+   "supplyRate": 0.016086910593776076,
+   "sharePrice": 1.041382,
+   "healthFactors": {
+    "Bo": 1.2438224916476264,
+    "Cleo": 1.238232629175725,
+    "Dev": 1.2469720731740919,
+    "Eli": 1.2427110350459647
+   }
+  },
+  {
+   "day": 119,
+   "ethPrice": 2595.69,
+   "source": "primary",
+   "totalAssets": 933607.075458,
+   "totalDebt": 484953.103096,
+   "utilisation": 0.5194402611592209,
+   "borrowRate": 0.030972013057961045,
+   "supplyRate": 0.016088110551454086,
+   "sharePrice": 1.041428,
+   "healthFactors": {
+    "Bo": 1.2488414339327503,
+    "Cleo": 1.24322901584197,
+    "Dev": 1.2520037243155615,
+    "Eli": 1.2477254924957641
+   }
+  },
+  {
+   "day": 120,
+   "ethPrice": 2608.67,
+   "source": "primary",
+   "totalAssets": 933648.013163,
+   "totalDebt": 484994.040801,
+   "utilisation": 0.5194613322829701,
+   "borrowRate": 0.030973066614148503,
+   "supplyRate": 0.016089310448274764,
+   "sharePrice": 1.041473,
+   "healthFactors": {
+    "Bo": 1.254980446657942,
+    "Cleo": 1.249340439239973,
+    "Dev": 1.2581582821288368,
+    "Eli": 1.2538590195115373
+   }
+  }
+ ],
+ "events": [
+  {
+   "day": 0,
+   "kind": "deposit",
+   "who": "Lena",
+   "text": "lends 400,000 tUSD",
+   "tx": "0x9dfc7a1d60bc6e20cfb189138e9fea608b265f5e8c9ab3d5679f2d18a548d8ae",
+   "gas": "124933"
+  },
+  {
+   "day": 0,
+   "kind": "deposit",
+   "who": "Omar",
+   "text": "lends 250,000 tUSD",
+   "tx": "0x13d77fbb73f5843028b3af84ca6fdb07637440dcef72e062fa3333ecc6dd7501",
+   "gas": "90971"
+  },
+  {
+   "day": 0,
+   "kind": "deposit",
+   "who": "Priya",
+   "text": "lends 150,000 tUSD",
+   "tx": "0xf24dfdd8df652877939e2d107e362762068a77e64a3774d3ea754b5aae7b6c77",
+   "gas": "90983"
+  },
+  {
+   "day": 0,
+   "kind": "depositCollateral",
+   "who": "Bo",
+   "text": "posts 120 tETH as collateral",
+   "tx": "0xce55c0d41ded465cc27a562064d7f50bf3984c1bfa03a0667d238c919cef23c2",
+   "gas": "80433"
+  },
+  {
+   "day": 0,
+   "kind": "borrow",
+   "who": "Bo",
+   "text": "borrows 200,000 tUSD",
+   "tx": "0x7c62c3311e786f6eabe0a3bff7834d7542b9df65d64c7907d964fc569094317a",
+   "gas": "193609"
+  },
+  {
+   "day": 0,
+   "kind": "depositCollateral",
+   "who": "Cleo",
+   "text": "posts 80 tETH as collateral",
+   "tx": "0x4bf3c5d7c4e38ec35b44107940c426e4d6cd74b8e6d714d0de2b835753b9caf8",
+   "gas": "63333"
+  },
+  {
+   "day": 0,
+   "kind": "borrow",
+   "who": "Cleo",
+   "text": "borrows 170,000 tUSD",
+   "tx": "0x1ce2cf8e7a30af95035a8316e9f70b1d96fd8ce92baa83adb13050751cfed37a",
+   "gas": "182497"
+  },
+  {
+   "day": 0,
+   "kind": "depositCollateral",
+   "who": "Dev",
+   "text": "posts 60 tETH as collateral",
+   "tx": "0x060b385d45ed112212e8d3c19fa8d72b1e286ea969b0f43ae77341df084a7473",
+   "gas": "63333"
+  },
+  {
+   "day": 0,
+   "kind": "borrow",
+   "who": "Dev",
+   "text": "borrows 90,000 tUSD",
+   "tx": "0x5d4148d656440137a7a0819d72cd9348f9ef345ecff876a0370b9cfd788be595",
+   "gas": "182497"
+  },
+  {
+   "day": 0,
+   "kind": "depositCollateral",
+   "who": "Eli",
+   "text": "posts 150 tETH as collateral",
+   "tx": "0x0f01a889299dca22596e5db1fd614f6b9d2575be6a09a85be00993b21ad6af4b",
+   "gas": "63333"
+  },
+  {
+   "day": 0,
+   "kind": "borrow",
+   "who": "Eli",
+   "text": "borrows 120,000 tUSD",
+   "tx": "0x2f8fd1fd61f13335ccebf3f3979e3db72f9eb2a795e7d83f07abfc49657ac01c",
+   "gas": "182497"
+  },
+  {
+   "day": 20,
+   "kind": "borrow",
+   "who": "Eli",
+   "text": "borrows another 150,000 tUSD",
+   "tx": "0x06b0b4bc3116f1370f6342c63ec96648fd6ec09eb8b26a25cb98e237d56f8f16",
+   "gas": "148297"
+  },
+  {
+   "day": 30,
+   "kind": "borrow",
+   "who": "Dev",
+   "text": "borrows 5,000 tUSD while the primary feed is stale: the backup feed prices it",
+   "tx": "0xcca94fd91e153023dafcb248f4012303298f7755055555ca3103a733e7c1f9ab",
+   "gas": "147346"
+  },
+  {
+   "day": 44,
+   "kind": "borrow",
+   "who": "Bo",
+   "text": "tries to borrow 10,000 tUSD",
+   "reverted": "FeedsDisagree"
+  },
+  {
+   "day": 44,
+   "kind": "repay",
+   "who": "Bo",
+   "text": "repays 10,000 tUSD: repaying never needs a price",
+   "tx": "0x65723bbde30f42d5ec0cd2cd6885a5b66212ec235e48217be47da7bbcca2e5a1",
+   "gas": "77266"
+  },
+  {
+   "day": 50,
+   "kind": "deposit",
+   "who": "Priya",
+   "text": "lends another 200,000 tUSD, drawn by the high rate",
+   "tx": "0xca9ba07b5fc7051316758c175d32c38ee7fabf9653e20cfe41d9741a5f84311f",
+   "gas": "83908"
+  },
+  {
+   "day": 57,
+   "kind": "liquidate",
+   "who": "Keeper bot",
+   "text": "liquidates Cleo (health 0.993): repaid 88,646 tUSD, took 33.85 tETH",
+   "tx": "0xf22c07c6c39287160212544cb8d15394b69b529a07eeb9a79bc52cde9243f3ff",
+   "gas": "209492"
+  },
+  {
+   "day": 60,
+   "kind": "liquidate",
+   "who": "Keeper bot",
+   "text": "liquidates Cleo (health 0.995): repaid 44,337 tUSD, took 19.48 tETH",
+   "tx": "0x3b4d3ffe6c0256f32f45fd134e1cfef12ac051d1473285a310d267a5747f0813",
+   "gas": "192392"
+  },
+  {
+   "day": 61,
+   "kind": "liquidate",
+   "who": "Keeper bot",
+   "text": "liquidates Eli (health 0.968): repaid 140,671 tUSD, took 65.07 tETH",
+   "tx": "0xf26c8ac3003549f27d6c05cd98bf1eb7e131137d26f927a4c9d31ea345722e65",
+   "gas": "192392"
+  },
+  {
+   "day": 75,
+   "kind": "withdraw",
+   "who": "Omar",
+   "text": "withdraws 100,000 tUSD with interest earned",
+   "tx": "0x3ac6cf6889f89aa2e47ac1f6301e4e2094d9fcf80e12ad6262d28bad7ccbe7c1",
+   "gas": "116345"
+  }
+ ],
+ "gas": {
+  "deposit": {
+   "calls": 4,
+   "avg": 97698,
+   "max": 124933
+  },
+  "depositCollateral": {
+   "calls": 4,
+   "avg": 67608,
+   "max": 80433
+  },
+  "borrow": {
+   "calls": 6,
+   "avg": 172790,
+   "max": 193609
+  },
+  "repay": {
+   "calls": 1,
+   "avg": 77266,
+   "max": 77266
+  },
+  "liquidate": {
+   "calls": 3,
+   "avg": 198092,
+   "max": 209492
+  },
+  "withdraw": {
+   "calls": 1,
+   "avg": 116345,
+   "max": 116345
+  }
+ }
+}
