@@ -35,7 +35,8 @@ The [simulation page](https://csjony.github.io/vaultline/) is 120 made-up days r
 - Oracle handling of the kind that has cost protocols real money: staleness against each feed's heartbeat, non-positive and carried-over rounds, timestamps from the future, a reverting feed, a backup feed with a deviation check, and the L2 sequencer uptime check with a grace period.
 - Lending maths done carefully: debt as scaled shares of a borrow index (ray precision), rounding that always favours the pool, a kinked rate model, close factor, liquidation bonus, and bad debt written off against lenders instead of carried as a fiction.
 - Testing beyond the happy path: fuzz tests on the borrowing limit and repayment, and invariant tests that drive random sequences of lending, borrowing, price moves, time and liquidations, then check the books still balance.
-- Solana basics done properly: a program-derived account signed for with seeds, a CPI to the system program, and the checks Solana programs must do themselves (signer, owner program, PDA re-derivation, the real clock sysvar, rent).
+- A launch plan, not only contracts: a deployment module that gives both contracts to a timelock, a guardian that can pause at once and do nothing else, and a test that runs the whole hand-over.
+- Solana done with its known traps in mind: the checks programs must do themselves (signer, owner program, PDA re-derivation, the real clock sysvar, rent), an address that a stranger can't block by sending it lamports first, and a closed account that can't be revived within its own transaction.
 
 **Code worth reading**
 
@@ -45,6 +46,7 @@ The [simulation page](https://csjony.github.io/vaultline/) is 120 made-up days r
 | [`contracts/LendingPool.sol`](contracts/LendingPool.sol) | ERC-4626 shares, the borrow index, limits, liquidation and bad debt |
 | [`test/solidity/Invariants.t.sol`](test/solidity/Invariants.t.sol) | The handler and the properties that must survive any sequence of calls |
 | [`test/solidity/LendingPool.t.sol`](test/solidity/LendingPool.t.sol) | Unit and fuzz tests, including the first-depositor inflation attack |
+| [`ignition/modules/Vaultline.ts`](ignition/modules/Vaultline.ts) | The deployment: feeds, timelock, guardian, two-step hand-over |
 | [`scripts/simulate.ts`](scripts/simulate.ts) | The 120-day market, driven through viem like a front end or keeper would |
 | [`solana/src/processor.rs`](solana/src/processor.rs) | The Solana vault: PDA creation by CPI, deposits, time-locked withdrawals |
 
@@ -75,8 +77,26 @@ With a backup feed, both fresh feeds must agree within a set tolerance (2% here)
 - **Shares:** ERC-4626 with a 6-decimal virtual offset, which makes the classic first-depositor inflation attack cost the attacker far more than it could take; a test proves the victim keeps their deposit.
 - **Debt:** each position stores debt divided by a growing index, so interest accrues for everyone in one storage write. New debt rounds up and repayments round down.
 - **Bad debt:** when a liquidation takes a position's last collateral, any debt left is written off at once, so lenders' share price shows the loss instead of hiding it.
-- **Pause:** stops deposits, collateral and new loans; repaying, liquidating and withdrawing stay open, so a pause can never trap anyone's money.
+- **Pause:** stops deposits, collateral and new loans; repaying, liquidating and withdrawing stay open, so a pause can never trap anyone's money. The owner or a guardian can pause; only the owner can open again.
 - **Safety:** `nonReentrant` on every state change, `SafeERC20`, checks before effects before transfers, custom errors, and `Ownable2Step` for the admin.
+
+## Who is in charge
+
+The owner can change the risk limits, the rate model and the oracle, which is enough power to hurt people. So the deployment module doesn't leave it with a key:
+
+| Role | Can | Can't |
+| --- | --- | --- |
+| Timelock (owner), run by a multisig | change parameters, unpause, name the guardian, each announced on-chain two days ahead | act sooner |
+| Guardian | pause new risk at once | unpause, change anything, touch funds |
+| Deployer | nothing, once the multisig has accepted ownership through the timelock | |
+
+```bash
+npx hardhat ignition deploy ignition/modules/Vaultline.ts --network <name> --parameters ignition/parameters/example.json --verify
+```
+
+`test/node/deploy.test.ts` runs that module on the in-process chain, then the multisig's hand-over, a change before its time (refused), the guardian's pause and the unpause.
+
+**Known limits.** This is a portfolio project: it has been tested and scanned with Slither, never audited, and it runs on local chains only. It expects plain ERC-20 tokens: not ones that take a fee on transfer, or whose balances change by themselves. Lenders carry the loss of a crash that outruns the liquidators; there's no reserve fund.
 
 ## Tests
 
@@ -90,10 +110,11 @@ cd solana && cargo build-sbf && cargo test
 | Suite | What |
 | --- | --- |
 | `OracleRouter.t.sol` | decimals, staleness, bad rounds, fallback, deviation (fuzzed at the boundary), sequencer and grace period, configuration |
-| `LendingPool.t.sol` | the full lend-borrow-repay cycle, limits, interest over a year, the kink, withdrawal limits, liquidation, bad debt, no-price behaviour, pause, inflation attack; fuzzing of the borrow limit and of repayment |
+| `LendingPool.t.sol` | the full lend-borrow-repay cycle, limits, interest over a year, the kink, withdrawal limits, liquidation, bad debt, no-price behaviour, pause and guardian, inflation attack; fuzzing of the borrow limit and of repayment |
 | `Invariants.t.sol` | 128 random sequences of 50 calls: positions' debts cover the pool's, scaled debts add up, collateral is all accounted for, shares never claim more than the pool holds, lenders are whole without bad debt |
 | `test/node/pool.test.ts` | the same flow end to end through viem, reading events |
-| `solana/tests` | instruction encoding, PDAs, the lock, withdraw and close on hand-built accounts, a fake clock, a vault at the wrong address or owned by another program; then the program on LiteSVM, built for the chain |
+| `test/node/deploy.test.ts` | the deployment module, the hand-over to the timelock, and what each role can and can't do |
+| `solana/tests` | instruction encoding, PDAs, the lock, withdraw and close on hand-built accounts, a fake clock, a vault at the wrong address or owned by another program; then the program on LiteSVM, built for the chain: the full cycle, lamports sent ahead, closing and reopening |
 
 The Solidity tests are written in Solidity, Foundry style, and run on Hardhat 3's EDR. CI also runs Slither and fails on any high-severity finding.
 
@@ -103,10 +124,10 @@ A vault that holds SOL until a date its owner picks, at a program-derived addres
 
 | Instruction | Who | Does |
 | --- | --- | --- |
-| `Open { unlock_at }` | owner | creates the vault account by CPI to the system program, signed with the PDA's seeds |
+| `Open { unlock_at }` | owner | funds, allocates and takes over the vault account by CPI to the system program, signed with the PDA's seeds; works even if somebody sent the address lamports first, which `create_account` refuses |
 | `Deposit { lamports }` | anyone | transfers SOL in by CPI |
 | `Withdraw { lamports }` | owner, after unlock | moves lamports out directly (the program owns the account), keeping it rent-exempt |
-| `Close` | owner, after unlock | returns everything, including the rent, and clears the account |
+| `Close` | owner, after unlock | returns everything, including the rent, empties the account and hands it back to the system program |
 
 The program checks what the runtime leaves to it: the signer, that the vault is owned by this program and sits at its owner's PDA (re-derived from the stored bump), that the system program is the real one, and that the time comes from the real clock sysvar, not an account the caller made up.
 
@@ -118,8 +139,9 @@ contracts/
   oracle/OracleRouter.sol price checks, fallback, sequencer
   interfaces/             the Chainlink feed interface
   mocks/                  tokens and feeds for tests and the simulation
+ignition/                 the deployment module and example parameters
 test/solidity/            unit, fuzz and invariant tests (Solidity)
-test/node/                end-to-end test (viem)
+test/node/                end-to-end and deployment tests (viem)
 scripts/simulate.ts       the 120-day market
 site/                     the simulation page
 solana/                   the time-locked vault program (Rust)

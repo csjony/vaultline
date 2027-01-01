@@ -8,6 +8,7 @@ const path = process.env.SOLC_PATH;
 export default defineConfig({
   plugins: [hardhatToolboxViem],
   solidity: {
+    npmFilesToBuild: ["@openzeppelin/contracts/governance/TimelockController.sol"],
     profiles: {
       default: { version: "0.8.30", ...(path ? { path } : {}), settings: { optimizer: { enabled: true, runs: 200 }, evmVersion: "cancun" } },
     },

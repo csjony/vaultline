@@ -43,7 +43,9 @@ fn open(program_id: &Pubkey, accounts: &[AccountInfo], unlock_at: i64) -> Progra
     if *vault.key != expected {
         return Err(VaultError::WrongVaultAddress.into());
     }
-    if vault.lamports() > 0 || !vault.data_is_empty() {
+    // A vault is open once it holds data. Lamports alone prove nothing: anyone can send some to
+    // an address, and if that counted, one lamport would keep its owner from ever opening it.
+    if !vault.data_is_empty() || *vault.owner != *system.key {
         return Err(VaultError::AlreadyInitialised.into());
     }
     if unlock_at <= clock.unix_timestamp {
@@ -52,12 +54,15 @@ fn open(program_id: &Pubkey, accounts: &[AccountInfo], unlock_at: i64) -> Progra
 
     // The program signs for the PDA with its seeds; no private key exists for it.
     // (Rent's parameters are fixed cluster-wide, so the default schedule is the real one.)
-    let rent = Rent::default().minimum_balance(Vault::LEN);
-    invoke_signed(
-        &system_instruction::create_account(owner.key, vault.key, rent, Vault::LEN as u64, program_id),
-        &[owner.clone(), vault.clone(), system.clone()],
-        &[&[VAULT_SEED, owner.key.as_ref(), &[bump]]],
-    )?;
+    // `create_account` refuses an address that already holds lamports, so its three steps are
+    // taken one by one: top up what the rent still needs, allocate the space, hand it over.
+    let seeds: &[&[u8]] = &[VAULT_SEED, owner.key.as_ref(), &[bump]];
+    let missing = Rent::default().minimum_balance(Vault::LEN).saturating_sub(vault.lamports());
+    if missing > 0 {
+        invoke(&system_instruction::transfer(owner.key, vault.key, missing), &[owner.clone(), vault.clone(), system.clone()])?;
+    }
+    invoke_signed(&system_instruction::allocate(vault.key, Vault::LEN as u64), &[vault.clone(), system.clone()], &[seeds])?;
+    invoke_signed(&system_instruction::assign(vault.key, program_id), &[vault.clone(), system.clone()], &[seeds])?;
     let state = Vault { owner: *owner.key, unlock_at, bump, total_deposited: 0 };
     borsh::to_writer(&mut vault.try_borrow_mut_data()?[..], &state).map_err(|_| ProgramError::AccountDataTooSmall)?;
     msg!("vault opened, unlocks at {}", unlock_at);
@@ -112,9 +117,11 @@ fn close(program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
     authorise(&state, owner, clock.unix_timestamp)?;
 
     move_lamports(vault, owner, vault.lamports())?;
-    // Zero the data, so the account can't be read as a live vault later in this transaction;
-    // the runtime deletes it at the end, once it holds no lamports.
-    vault.try_borrow_mut_data()?.fill(0);
+    // Without lamports the runtime deletes the account when the transaction ends. Should someone
+    // send lamports back before that, it must not come back as a vault, or as a dead account
+    // that blocks the address: so it's emptied and handed back to the system program.
+    vault.resize(0)?;
+    vault.assign(&solana_system_interface::program::ID);
     msg!("vault closed");
     Ok(())
 }

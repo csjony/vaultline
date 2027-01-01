@@ -18,6 +18,7 @@ const NOW: i64 = 1_800_000_000;
 
 fn setup() -> Option<(LiteSVM, Keypair)> {
     if !Path::new(SO).exists() {
+        assert!(std::env::var_os("CI").is_none(), "{SO} is missing: CI must run these tests for real");
         eprintln!("skipping: {SO} not built (run cargo build-sbf)");
         return None;
     }
@@ -40,7 +41,12 @@ fn ix(data: VaultInstruction, accounts: Vec<AccountMeta>) -> Instruction {
 }
 
 fn send(svm: &mut LiteSVM, who: &Keypair, i: Instruction) -> Result<(), String> {
-    let tx = Transaction::new_signed_with_payer(&[i], Some(&who.pubkey()), &[who], svm.latest_blockhash());
+    send_all(svm, who, &[i])
+}
+
+/// Several instructions in one transaction: all happen, or none.
+fn send_all(svm: &mut LiteSVM, who: &Keypair, i: &[Instruction]) -> Result<(), String> {
+    let tx = Transaction::new_signed_with_payer(i, Some(&who.pubkey()), &[who], svm.latest_blockhash());
     let r = svm.send_transaction(tx).map(|_| ()).map_err(|e| format!("{:?}", e.err));
     svm.expire_blockhash();
     r
@@ -61,6 +67,14 @@ fn withdraw(owner: &Pubkey, vault: &Pubkey, lamports: u64) -> Instruction {
     ix(VaultInstruction::Withdraw { lamports }, vec![
         AccountMeta::new(*owner, true), AccountMeta::new(*vault, false), AccountMeta::new_readonly(sysvar::clock::ID, false),
     ])
+}
+fn close(owner: &Pubkey, vault: &Pubkey) -> Instruction {
+    ix(VaultInstruction::Close, vec![
+        AccountMeta::new(*owner, true), AccountMeta::new(*vault, false), AccountMeta::new_readonly(sysvar::clock::ID, false),
+    ])
+}
+fn pay(from: &Pubkey, to: &Pubkey, lamports: u64) -> Instruction {
+    solana_system_interface::instruction::transfer(from, to, lamports)
 }
 
 #[test]
@@ -87,10 +101,41 @@ fn open_deposit_wait_withdraw_close() {
     send(&mut svm, &owner, withdraw(&owner.pubkey(), &vault, 2 * SOL)).unwrap();
     assert!(svm.get_balance(&owner.pubkey()).unwrap() > before + 2 * SOL - 10_000);
 
-    let close = ix(VaultInstruction::Close, vec![
-        AccountMeta::new(owner.pubkey(), true), AccountMeta::new(vault, false), AccountMeta::new_readonly(sysvar::clock::ID, false),
-    ]);
-    send(&mut svm, &owner, close).unwrap();
+    let (had, held) = (svm.get_balance(&owner.pubkey()).unwrap(), svm.get_balance(&vault).unwrap());
+    send(&mut svm, &owner, close(&owner.pubkey(), &vault)).unwrap();
     assert!(svm.get_account(&vault).map_or(true, |a| a.lamports == 0), "vault gone");
-    let _ = Vault::LEN;
+    assert!(svm.get_balance(&owner.pubkey()).unwrap() > had + held - 10_000, "everything came back, rent included");
+}
+
+/// Anyone can send lamports to any address, so a stranger can "fund" a vault before it exists.
+/// That must not stop its owner from opening it.
+#[test]
+fn lamports_sent_ahead_do_not_block_opening() {
+    for ahead in [1_000_000, 2 * SOL] {
+        let Some((mut svm, owner)) = setup() else { return };
+        let (vault, _) = vault_address(&timelock_vault::ID, &owner.pubkey());
+        let stranger = Keypair::new();
+        svm.airdrop(&stranger.pubkey(), 5 * SOL).unwrap();
+        send(&mut svm, &stranger, pay(&stranger.pubkey(), &vault, ahead)).unwrap();
+        send(&mut svm, &owner, open(&owner.pubkey(), &vault, NOW + 60)).unwrap();
+        let a = svm.get_account(&vault).unwrap();
+        assert_eq!((a.owner, a.data.len()), (timelock_vault::ID, Vault::LEN));
+        assert!(a.lamports >= svm.minimum_balance_for_rent_exemption(Vault::LEN));
+    }
+}
+
+/// Lamports sent back in the same transaction keep the runtime from deleting a closed account.
+/// It must be a plain, empty address by then: not a vault, and free to be opened again.
+#[test]
+fn a_closed_vault_cannot_be_revived_but_can_be_reopened() {
+    let Some((mut svm, owner)) = setup() else { return };
+    let me = owner.pubkey();
+    let (vault, _) = vault_address(&timelock_vault::ID, &me);
+    send(&mut svm, &owner, open(&me, &vault, NOW + 60)).unwrap();
+    set_time(&mut svm, NOW + 60);
+    send_all(&mut svm, &owner, &[close(&me, &vault), pay(&me, &vault, SOL)]).unwrap();
+    let a = svm.get_account(&vault).unwrap();
+    assert_eq!((a.owner, a.data.len()), (solana_system_interface::program::ID, 0), "an ordinary address again");
+    assert!(send(&mut svm, &owner, withdraw(&me, &vault, 1)).is_err(), "not a vault any more");
+    send(&mut svm, &owner, open(&me, &vault, NOW + 3_600)).unwrap();
 }

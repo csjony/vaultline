@@ -170,6 +170,28 @@ contract LendingPoolTest is Base {
         assertLt(pool.convertToAssets(pool.balanceOf(eve)), 10_001e6, "attacker gains nothing");
     }
 
+    function test_loanAndCollateralMustDiffer() public {
+        LendingPool.RiskParams memory r = LendingPool.RiskParams(7_500, 8_000, 500, 5_000);
+        LendingPool.RateModel memory m = LendingPool.RateModel(0, 0.04e18, 0.75e18, 0.8e18);
+        vm.expectRevert(LendingPool.BadParams.selector);
+        new LendingPool(usd, usd, oracle, r, m, address(this));
+    }
+
+    function test_guardianCanOnlyPause() public {
+        pool.setGuardian(liz);
+        vm.prank(bob);
+        vm.expectRevert(LendingPool.NotGuardian.selector);
+        pool.pause();
+        vm.startPrank(liz);
+        pool.pause();
+        vm.expectRevert();
+        pool.unpause();
+        vm.expectRevert();
+        pool.setGuardian(bob);
+        vm.stopPrank();
+        pool.unpause();
+    }
+
     function test_riskParamsAreValidated() public {
         vm.expectRevert(LendingPool.BadParams.selector);
         pool.setRiskParams(LendingPool.RiskParams({maxLtvBps: 8_000, liquidationThresholdBps: 8_000, liquidationBonusBps: 500, closeFactorBps: 5_000}));

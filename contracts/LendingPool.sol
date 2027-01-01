@@ -60,6 +60,10 @@ contract LendingPool is ERC4626, ReentrancyGuard, Pausable, Ownable2Step {
     /// @notice Debt written off when a position's collateral ran out; lenders absorbed it.
     uint256 public totalBadDebt;
 
+    /// @notice May pause, and nothing else. The owner is meant to be a timelock, which is too slow
+    ///         for an emergency; stopping new risk is the one thing that can't wait.
+    address public guardian;
+
     mapping(address => uint256) public collateralOf;
     mapping(address => uint256) public scaledDebtOf;
 
@@ -73,6 +77,7 @@ contract LendingPool is ERC4626, ReentrancyGuard, Pausable, Ownable2Step {
     event RiskParamsSet(RiskParams params);
     event RateModelSet(RateModel model);
     event OracleSet(address oracle);
+    event GuardianSet(address guardian);
 
     error ZeroAmount();
     error ExceedsBorrowLimit(uint256 debtValue, uint256 limit);
@@ -80,6 +85,7 @@ contract LendingPool is ERC4626, ReentrancyGuard, Pausable, Ownable2Step {
     error PositionHealthy(uint256 healthFactor);
     error NotEnoughCollateral();
     error BadParams();
+    error NotGuardian();
 
     constructor(
         IERC20Metadata loanAsset,
@@ -93,6 +99,8 @@ contract LendingPool is ERC4626, ReentrancyGuard, Pausable, Ownable2Step {
         ERC4626(loanAsset)
         Ownable(owner_)
     {
+        // With one token on both sides, borrowers' collateral would count as lenders' cash.
+        if (address(loanAsset) == address(collateralAsset)) revert BadParams();
         collateral = collateralAsset;
         collateralDecimals = collateralAsset.decimals();
         loanDecimals = loanAsset.decimals();
@@ -297,9 +305,18 @@ contract LendingPool is ERC4626, ReentrancyGuard, Pausable, Ownable2Step {
         emit OracleSet(address(o));
     }
 
+    function setGuardian(address g) external onlyOwner {
+        guardian = g;
+        emit GuardianSet(g);
+    }
+
     /// @notice Stops new deposits, collateral and loans. Repaying, liquidating and withdrawing
-    ///         stay open, so a pause can never trap anyone's money.
-    function pause() external onlyOwner { _pause(); }
+    ///         stay open, so a pause can never trap anyone's money. Only the owner can undo it.
+    function pause() external {
+        if (msg.sender != guardian && msg.sender != owner()) revert NotGuardian();
+        _pause();
+    }
+
     function unpause() external onlyOwner { _unpause(); }
 
     // ---------------------------------------------------------------- internal

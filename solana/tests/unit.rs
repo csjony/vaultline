@@ -122,12 +122,13 @@ fn a_vault_at_the_wrong_address_or_owned_by_another_program_is_refused() {
     assert_eq!(process(&timelock_vault::ID, &[o, v, c], &VaultInstruction::Withdraw { lamports: 1 }.pack()), Err(ProgramError::IncorrectProgramId));
 }
 
+// Closing shrinks the account, which only works on accounts the runtime laid out in memory:
+// see tests/svm.rs for what it returns and what it leaves behind.
 #[test]
-fn close_returns_everything_and_clears_the_account() {
-    let mut f = Fixture::new(NOW, 5_000, NOW + 1);
-    let total = f.vault_lamports;
-    f.run(VaultInstruction::Close, true, sysvar::clock::ID).unwrap();
-    assert_eq!(f.owner_lamports, total);
-    assert_eq!(f.vault_lamports, 0);
-    assert!(f.vault_data.iter().all(|b| *b == 0));
+fn close_is_refused_while_locked_and_to_strangers() {
+    let mut f = Fixture::new(NOW + 60, 5_000, NOW);
+    assert_eq!(f.run(VaultInstruction::Close, true, sysvar::clock::ID), Err(VaultError::StillLocked.into()));
+    let mut f = Fixture::new(NOW, 5_000, NOW);
+    f.owner = Pubkey::new_unique();
+    assert_eq!(f.run(VaultInstruction::Close, true, sysvar::clock::ID), Err(VaultError::NotTheOwner.into()));
 }
